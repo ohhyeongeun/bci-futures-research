@@ -5,6 +5,7 @@
 %
 \documentclass[
   11pt,
+  a4paper,
 ]{article}
 \usepackage{amsmath,amssymb}
 \usepackage{setspace}
@@ -22,6 +23,7 @@
 \ifPDFTeX\else
   % xetex/luatex font selection
   \setmainfont[]{Noto Serif CJK KR}
+  \setmonofont[Scale=0.85]{DejaVu Sans Mono}
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -55,30 +57,20 @@
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setcounter{secnumdepth}{5}
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{korean}
-\ifPDFTeX
-\else
-\babelfont{rm}[]{Noto Serif CJK KR}
-\fi
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
-\XeTeXlinebreaklocale "ko"
-\XeTeXlinebreakskip=0pt plus 0.08em
+\XeTeXlinebreaklocale ``ko''\XeTeXlinebreakskip=0pt plus 0.08em
+
+\usepackage{xurl}\usepackage{needspace}
+\renewcommand{\arraystretch}{1.15}
+\AtBeginEnvironment{longtable}{\small\setstretch{1.0}}
+\setlength{\LTpre}{2pt}\setlength{\LTpost}{4pt}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
-\usepackage{bookmark}
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
   pdftitle={뇌--컴퓨터 인터페이스 이후},
-  pdflang={ko-KR},
   colorlinks=true,
   linkcolor={NavyBlue},
   filecolor={Maroon},
@@ -93,154 +85,181 @@
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{임상 BCI, 전뇌 에뮬레이션, 사후 디지털 재현의 검증 관문과 자원
-소요}
-\author{}
-\date{2026년 12월 26일 · 비공개 연구 초고 v0.1}
+\subtitle{임상 BCI, 전뇌 에뮬레이션, 사후 디지털 재현의 검증 관문과 자원 소요}
+\author{오현근\\
+청주대학교 지적학과\\
+ORCID: 0009-0007-6327-2520}
+\date{2026년 12월 26일 · 공개 연구 초고 v0.3}
 
 \begin{document}
 \maketitle
 
 \setstretch{1.18}
-\section{초록}\label{uxcd08uxb85d}
+\hypertarget{uxcd08uxb85d}{%
+\section*{초록}\label{uxcd08uxb85d}}
+\addcontentsline{toc}{section}{초록}
 
-신경신호로 커서를 조작하는 것, 특정인이 하려는 말을 복원하는 것, 그
-사람의 뇌를 계산적으로 재현하는 것, 사망 뒤 그 사람의 의식이 계속된다고
-판정하는 것은 서로 다른 연구 문제다. 본고는 2026년 12월 26일까지 확인한
-등록 임상시험, 동료심사 논문, DARPA 연구목표, 기업 발표 및 특허공개를
-구분해 이 네 문제를 비교한다. 선택한 미국 임상 경로에서 제한적 기기
-제어의 이른 검토 구간은 \textbf{2029--2034년}이며, 이는 LINK 임상의 예정
-1차 완료연도 2028년에 추가 증거·심사 준비 지연을 1--6년으로 가정한
-시나리오다. 효능, 허가, 급여, 일반 보급을 보장하지 않는다. 별개로 중국은
-제한된 손 기능 보조용 이식형 제품을 2026년에 이미 허가했다. 전뇌
-에뮬레이션은 인간의 기억과 새로운 상황에서의 행동을 예측하는 검증 기준을
-먼저 세워야 하며, 인간 실증 시점은 현재 자료로 식별할 수 없다. 사후
-기록을 사용하는 인격 모사 서비스는 구현 가능하지만, 의식 이전 또는 동일
-인격의 지속을 뒷받침하지 않는다. 별도의 상향식 자원 모형은 현재형 다기관
-연구에 5년 \textbf{1.75억 달러}, 전뇌 연구 관문에 8년 \textbf{23.93억
-달러}의 기준 계획액을 산출한다. 두 값 모두 명시적 입력의 결과로, 발명에
-충분한 자본이나 수익률의 추정값이 아니다.
+\textbf{목적.} 신경신호로 커서를 움직이는 일, 하려던 말을 복원하는 일, 한 사람의 뇌를 계산으로 재현하는 일, 사망 뒤 그 사람의 의식이 이어진다고 판정하는 일은 서로 다른 연구 문제다. 이 글은 네 문제를 나누어, 각각 무엇이 확인되었고 무엇이 가정인지 밝힌다. \textbf{연구문제.} (1) 임상 자료가 보여 주는 기능은 무엇이며 어디서부터 가정인가, (2) 전뇌 에뮬레이션과 사후 재현은 어떤 검증 관문을 거쳐야 하며 날짜를 특정하지 못하는 까닭은 무엇인가, (3) 각 관문을 시험할 예산과 인력은 어느 규모인가. \textbf{대상과 방법.} 2026년 12월 26일까지 확인한 동료심사 논문, 임상시험 등록자료, 공공 예산, 기업 발표, 특허공개를 근거의 종류별로 나누어 읽고, 입력을 모두 공개한 시나리오 계산을 했다. \textbf{결과.} 말 복원은 한 참가자가 연구진 없이 집에서 3,800시간 넘게 쓴 단계까지 왔으나, 핵심 논문 세 편이 같은 참가자의 자료다. 미국에서 제한적 기기 제어를 검토할 이른 구간은 2029--2034년으로 계산되며, 이는 LINK 임상의 예정 1차 완료연도 2028년에 1--6년의 지연을 가정한 값이다. 중국은 제한된 손 기능 보조용 이식형 제품을 2026년에 이미 허가했다. 인간 전뇌 에뮬레이션의 실증 시점은 현재 자료로 식별할 수 없다. 자원 모형의 기준값은 현재형 다기관 연구 5년 1억 7,474만 달러, 전뇌 연구 관문 8년 23억 9,347만 달러다. \textbf{의의.} 이 금액과 연도는 예측이 아니라 입력을 바꾸어 다시 계산할 수 있는 조건부 값이며, 사후 기록으로 만든 인격 모사가 의식 이전의 증거가 아님을 검증 기준의 차이로 보인다.
 
-\textbf{핵심어:} 뇌--컴퓨터 인터페이스, 신경보철, 전뇌 에뮬레이션,
-커넥톰, 사후 디지털 인격, 기술전망, 연구생산함수
+\textbf{주제어:} 뇌--컴퓨터 인터페이스, 신경보철, 전뇌 에뮬레이션, 커넥톰, 사후 디지털 인격, 기술전망, 연구자원 모형
 
-\section{연구질문과 검토
-방법}\label{uxc5f0uxad6cuxc9c8uxbb38uxacfc-uxac80uxd1a0-uxbc29uxbc95}
+\hypertarget{uxc11cuxb860}{%
+\section{서론}\label{uxc11cuxb860}}
 
-\textbf{RQ1.} 실제 임상 자료가 보여주는 기능은 무엇이며, 어느 단계부터
-가정인가? \textbf{RQ2.} 인간 전뇌 에뮬레이션·사후 업로드의 검증 관문은
-무엇이고, 무엇이 날짜를 특정하지 못하게 하는가? \textbf{RQ3.} 각 관문을
-시험하기 위한 예산과 숙련 인력의 규모는 얼마인가?
+뇌--컴퓨터 인터페이스(brain--computer interface, BCI) 논의에서는 성격이 다른 성과가 한 줄로 이어지기 쉽다. 마비 환자가 커서를 움직였다는 임상 결과, 초파리 뇌의 배선도, 고인의 말투를 흉내 내는 챗봇이 모두 '마음의 업로드'로 가는 단계처럼 소개된다. 그러나 이들은 측정하는 대상도, 성공을 판정하는 기준도 다르다. 기준을 나누지 않으면 한쪽의 진전이 다른 쪽의 증거로 잘못 쓰이고, 연구비와 환자의 기대가 함께 왜곡된다.
 
-본 연구는 사전등록된 체계적 문헌고찰이나 메타분석이 아니라
-\textbf{선별적 근거 검토와 재현 가능한 시나리오 계산}이다. 자료는 공식
-연구기관·규제기관, ClinicalTrials.gov, 학술지, 특허공개 원문에서 찾았다.
-대표 검색어는 `implantable BCI speech longitudinal', `Neuralink PRIME
-LINK', `DARPA N3 NESD', `whole brain connectome fly MICrONS human
-petavoxel', `post-mortem BrainEx', 'Neuralink polymer enclosure robotic
-electrode'다. 마지막 확인일은 2026년 12월 26일이다. 정량 실증 인용은
-대상·표본·과업을 식별할 수 있는 자료로 한정했다. 공식 등록은 계획을
-확인하는 자료이고, 회사 공지는 자사 이정표를 확인하는 자료다. 특허는
-공개 기술 주장으로만 분류했다. 제품별 성공률을 통합하거나 지표를 단순
-평균하지 않았다. 선택 검토이므로 검색에서 확인하지 못한 결과가 존재할 수
-있다.
+이 글의 목적은 네 문제의 경계를 검증 기준으로 긋고, 가까운 문제에는 조건이 붙은 시간 구간을, 먼 문제에는 날짜를 제시할 수 없는 이유를 밝히는 데 있다. 연구문제는 다음 세 가지다.
 
-실증의 단위도 다르다. 전극 수는 물리적 접점, 유효 채널 수는 신호 품질을
-만족하는 기록 또는 자극 경로, 신경세포 수는 조직 표본의 추정치다.
-시냅스가 복원되었다는 말과 종단 신경 상태, 생화학 조절, 학습 규칙이
-측정되었다는 말도 같지 않다. \textbf{다른 단위 간 단순 나눗셈으로 생각의
-비율이나 업로드 일정을 산정하지 않는다.}
-
-\section{임상 BCI: 성능과 상용화
-사이}\label{uxc784uxc0c1-bci-uxc131uxb2a5uxacfc-uxc0c1uxc6a9uxd654-uxc0acuxc774}
-
-\subsection{독립 연구로 확인한
-성능}\label{uxb3c5uxb9bd-uxc5f0uxad6cuxb85c-uxd655uxc778uxd55c-uxc131uxb2a5}
-
-\begin{itemize}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{피질내 말 복원.} Card 등{[}1{]}의 ALS·중증 구음장애 단일
-  사례는 8.4개월 관찰 구간에서 97.5\%라는 단어 정확도와 자기 속도
-  대화에서 분당 약 32단어, 누적 사용 248시간 이상을 보고했다. 첫날의
-  50단어 조건, 12만 5천 단어 어휘에서의 후속 성능, 자유 대화 속도는 서로
-  다른 측정이다. 단어 정확도를 환자 전체 평균, 자유 대화 정확도 또는
-  언어모델 제외 성능으로 읽으면 안 된다. 같은 연구진의 2026년 장기
-  음성·커서 후속{[}2{]}은 독립 사용 가능성을 평가하는 데 유용하나, 별도
-  환자군 재현으로 합산하지 않는다.
+  실제 임상 자료가 보여 주는 기능은 무엇이며, 어느 단계부터 가정인가?
 \item
-  \textbf{음성·운동의 다른 출력.} Wairagkar 등{[}3{]}은 시도 발화를 연속
-  음성으로 내보내는 신경보철의 사람 대상 실증을 제시했다. Lorach
-  등{[}4{]}의 뇌--척수 연결은 한 사람에서 선택된 운동 기능을 보조했다.
-  한 출력의 성공이 다른 질환이나 인지 기능에 그대로 전이된다는 근거는
-  아니다.
+  인간 전뇌 에뮬레이션과 사후 재현의 검증 관문은 무엇이고, 무엇이 날짜를 특정하지 못하게 하는가?
 \item
-  \textbf{혈관내 접근.} SWITCH{[}5{]}는 중증 마비 참여자 4명의 12개월
-  안전성과 기기 사용을 보고한 연구다. COMMAND{[}6{]}도 등록된 초기
-  타당성 연구다. 피질내와 혈관내 접근은 관측 해상도와 임상상 위험이
-  다르므로, 이 연구들을 설계가 같은 직접 비교 시험으로 취급하지 않는다.
-\item
-  \textbf{비침습 접근.} 뇌파 기반 입력은 수술 회피가 장점이지만 실제
-  생활에서는 잡음, 재보정, 사용자 편차, 전극 관리가 중요하다. 침습 BCI의
-  성능 수치나 고밀도 전극 접점 수를 비침습 제품의 목표에 곧바로 옮길 수
-  없다.
-\end{itemize}
+  각 관문을 시험하는 데 필요한 예산과 숙련 인력의 규모는 얼마인가?
+\end{enumerate}
 
-\subsection{Neuralink, DARPA와
-규제}\label{neuralink-darpauxc640-uxaddcuxc81c}
+논지는 이렇다. 임상 BCI는 효능보다 재현과 장기 사용을 확인할 단계에 있고, 전뇌 에뮬레이션은 비용을 논하기 전에 검증 기준을 세워야 하며, 의식의 연속은 현재 합의된 관측 기준이 없어 일정과 예산의 대상이 아니다. 2장에서 선행연구의 빈틈을, 3장에서 방법을 밝히고, 4--5장에서 임상과 특허를, 6장에서 전뇌 에뮬레이션과 사후 재현을, 7--8장에서 시간과 자원을 다룬다.
 
-\textbf{Neuralink.} 초기 N1 자료는 64개 실형 리드에 1,024개 기록 전극을
-설계했다고 설명한다{[}7{]}. 이는 유효 단일세포 수나 장기 가동 채널 수가
-아니다. PRIME 등록자료{[}8{]}는 초기 타당성 연구, 등록 목표 15명, 1차
-완료 예정 2027년 9월이다. LINK Pivotal 등록자료{[}9{]}는 모집 중, 목표
-20명, 1차 완료 예정 2028년 12월로 표시됐다. 두 등록자료 모두 조사 시점에
-결과 게시 표시가 없었다. 회사는 11월 25일 LINK 개시를 위한 FDA 승인을,
-12월 23일 첫 참가자 수술을 발표했다{[}10--11{]}. 이것은 판매 허가나
-20명에서의 검증된 효능이 아니다. VOICE 페이지{[}12{]}도 기업 임상 안내로
-분류했다. 실행 중인 첫 참여자·연구 목표와 논문화된 분석은 별개다.
+\hypertarget{uxc120uxd589uxc5f0uxad6c}{%
+\section{선행연구}\label{uxc120uxd589uxc5f0uxad6c}}
 
-\textbf{DARPA.} N³는 일정 국소 범위에서 16개 독립 채널을 읽고 쓰고 50 ms
-이내 상호작용한다는 프로그램 목표를 제시했다{[}13{]}. NESD는 100만 뉴런
-읽기·10만 쓰기·1천 양방향 동시 상호작용을 목표로 제시했다{[}14{]}. 이
-숫자는 설계 목표이지 사람에서 독립 검증된 실적이 아니다. 완료된 과제
-표기도 목표 달성을 의미하지 않으므로 날짜 예측의 실측치로 사용하지
-않았다.
+관련 연구는 세 갈래로 나뉜다. 첫째는 \textbf{임상 신경보철 연구}다. Willett 외(2023)와 Metzger 외(2023)는 각각 다른 참가자에게서 분당 62단어와 78단어의 문장 해독을 보고했으나, 큰 어휘에서 단어 오류율이 23.8\%와 25\%였다. Card 외(2024, 2026)는 오류율을 크게 낮추고 가정 내 장기 사용을 보였다. 이 연구들은 기능을 입증하지만 비용이나 보급 시점은 다루지 않는다.
 
-\textbf{중국의 대조 사례.} 중국 국가약품감독관리국 발표를 인용한
-상하이시 약품감독관리국 공식 게시물{[}31{]}은 2026년 3월
-보루이캉(Neuracle)의 이식형 손 운동기능 보상 시스템 등록 승인을
-확인한다. 정해진 경수손상군에서 외부 공압 장갑으로 잡기 기능을 보조하는
-목적이다. 국가의료보장국은 의료소모품 코드 부여를 발표했지만{[}32{]},
-이것이 전국 단일 급여율, 보급 확대, 또는 언어·기기 제어의 범용적 허가를
-뜻하지 않는다. 중국 경로는 이미 관찰된 별개 사례이며, 아래
-2029--2034년은 세계 최초 출시 예측이 아니다.
+둘째는 \textbf{전뇌 에뮬레이션의 기술 로드맵}이다. Sandberg와 Bostrom(2008)은 필요한 기술을 해상도별로 분해했다. Zanichelli 외(2025)는 이를 갱신해 신경 활동 기록, 배선 재구성, 계산 모형의 세 역량을 평가하고, 전뇌를 단일 뉴런·단일 활동전위 해상도로 기록한 방법은 아직 없다고 정리했다. 이 보고서와 함께 공개된 요약 자료는 전뇌 커넥톰의 비용 문턱으로 생쥐 10억 달러, 사람 1,000억 달러를 든다(Zanichelli 외, 2025). 비용을 다루지만 임상 BCI나 사후 재현과 한 틀에서 비교하지는 않는다.
 
-\textbf{규제와 접근성.} FDA 지침{[}15{]}에 비추어 연구용 시험, 판매
-승인, 보장·급여, 실제 기능 개선은 별도 관문이다. 비교군은 일상에서 이미
-쓰이는 시선추적·스위치·음성보조 등 적절한 표준 보조기기를 포함해야 한다.
-평가표에는 12개월 이상 집에서 쓰는 시간, 재보정 부담, 잘못 출력된 명령과
-복구 시간, 사생활 보호, 중대한 기기 관련 사건, 중단·제거와 그 사유,
-환자·돌봄 제공자의 실제 편익을 분리해 기록할 것을 제안한다. 긴급 정지,
-사용자가 의도하지 않은 발화의 수정·삭제, 장비가 고장 났을 때 남는 대체
-소통도 필요하다.
+셋째는 \textbf{사후 디지털 재현의 윤리 연구}다. Hollanek과 Nowaczyk-Basińska(2024)는 자료를 남긴 사람과 서비스를 쓰는 사람 양쪽의 동의를 설계 원칙으로 제안했다. 다만 관심은 책임 있는 서비스 설계에 있고, 인격 모사와 개인 기능의 재현을 가르는 검증 기준은 주된 주제가 아니다.
 
-소규모 연구를 과대해석하지 않기 위한 산술 예시가 있다. 독립 참가자
-20명이 동일 기간 완전 추적됐고 사건이 전혀 없다는 \textbf{가상
-조건}에서, 단측 95\% 이항 상한은 \(1-0.05^{1/20}=13.91\%\)다. 동일
-가정에서 상한을 1\% 아래로 낮추려면 299명이 필요하다. 이는 LINK 결과도,
-안전성 인증도, 실제 표본수 설계도 아니다. 시간에 따른 위험, 중도 탈락,
-기관별 상관, 분모 정의와 사고 중증도를 무시한 단순 점검이다.
+세 갈래를 하나의 검증 틀에 놓고, 같은 가격 기준의 입력으로 자원까지 비교한 연구는 이번 선별 검토에서 찾지 못했다. 이 글은 그 빈틈을 다룬다. 체계적 문헌고찰이 아니므로 '없다'가 아니라 '찾지 못했다'고 적는다.
 
-\section{공개 특허는 어디까지 말해
-주는가}\label{uxacf5uxac1c-uxd2b9uxd5c8uxb294-uxc5b4uxb514uxae4cuxc9c0-uxb9d0uxd574-uxc8fcuxb294uxac00}
+\hypertarget{uxc5f0uxad6c-uxbc29uxbc95}{%
+\section{연구 방법}\label{uxc5f0uxad6c-uxbc29uxbc95}}
+
+이 연구는 사전등록된 체계적 문헌고찰이나 메타분석이 아니라 \textbf{선별적 근거 검토와 재현 가능한 시나리오 계산}이다. 자료는 공식 연구기관과 규제기관, ClinicalTrials.gov, 학술지, 특허공개 원문에서 찾았다. 대표 검색어는 `implantable BCI speech longitudinal', `Neuralink PRIME LINK', `DARPA N3 NESD', `whole brain connectome fly MICrONS human petavoxel', `post-mortem BrainEx', 'Neuralink polymer enclosure robotic electrode'이다. 마지막 확인일은 2026년 12월 26일이다.
+
+근거는 〈표 1〉과 같이 나누어 읽었다. 제품별 성공률을 합치거나 서로 다른 지표를 평균하지 않았다.
+
+\needspace{11\baselineskip}
+
+〈표 1〉 근거의 종류와 이 글에서의 쓰임
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3750}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3750}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-문헌·공개일
+근거의 종류
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+확인할 수 있는 것
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+확인할 수 없는 것
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+동료심사 논문 & 해당 참가자와 과업에서의 성능 & 다른 환자·질환으로의 일반화 \\
+임상시험 등록자료 & 연구 설계, 목표 인원, 예정일 & 효능과 안전성 결과 \\
+기업 발표 & 회사가 밝힌 이정표 & 독립적으로 검증된 성능 \\
+특허공개 & 공개된 기술 주장 & 제품 탑재 여부, 권리의 효력 \\
+공공 예산 & 배정액 또는 계획액 & 특정 기술의 완성 원가 \\
+\end{longtable}
+
+자료: 필자 작성.
+
+측정 단위도 구별했다. 전극 수는 물리적 접점의 수이고, 유효 채널 수는 신호 품질을 만족하는 기록 또는 자극 경로의 수이며, 신경세포 수는 조직 표본의 추정치다. 시냅스를 복원했다는 말과 신경의 동적 상태, 생화학적 조절, 학습 규칙을 측정했다는 말도 같지 않다. 따라서 단위가 다른 값을 나누어 '생각의 비율'이나 업로드 일정을 산정하지 않았다.
+
+시간 시나리오와 자원 모형의 계산식은 7장과 8장에 적었고, 모든 산술은 \texttt{verify.py}와 \texttt{scenarios.csv}로 다시 계산할 수 있다.
+
+\hypertarget{uxc784uxc0c1-bci-uxc131uxb2a5uxacfc-uxc0c1uxc6a9uxd654-uxc0acuxc774}{%
+\section{임상 BCI: 성능과 상용화 사이}\label{uxc784uxc0c1-bci-uxc131uxb2a5uxacfc-uxc0c1uxc6a9uxd654-uxc0acuxc774}}
+
+\hypertarget{uxb3d9uxb8ccuxc2ecuxc0ac-uxc5f0uxad6cuxb85c-uxd655uxc778uxd55c-uxc131uxb2a5}{%
+\subsection{동료심사 연구로 확인한 성능}\label{uxb3d9uxb8ccuxc2ecuxc0ac-uxc5f0uxad6cuxb85c-uxd655uxc778uxd55c-uxc131uxb2a5}}
+
+\textbf{피질내 말 복원.} Card 외(2024)는 근위축성 측삭경화증(ALS)과 중증 구음장애가 있는 45세 남성 한 명에게 미세전극 256개를 이식했다. 첫날 50단어 어휘에서 99.6\%, 둘째 날 12만 5천 단어 어휘에서 90.2\%의 정확도를 얻었고, 이식 후 8.4개월에 걸쳐 97.5\%를 유지했다. 참가자는 분당 약 32단어의 속도로 누적 248시간 넘게 대화했다. 어휘 크기, 제시문 과제의 정확도, 자유 대화의 속도는 서로 다른 측정이므로 하나의 성능으로 묶어 읽으면 안 된다.
+
+같은 참가자의 후속 연구에서 Card 외(2026)는 연구진이 없는 가정 환경의 사용을 19개월간 보고했다. 누적 사용은 3,800시간을 넘었고, 183,060개 문장을 평균 분당 56단어로 전달했으며, 제시문 과제의 단어 정확도는 99.2\%였다. 다만 실제 사용에서 참가자가 완전히 정확하다고 평가한 문장은 53.3\%였고, 26.1\%는 대체로 정확, 12.9\%는 직접 고친 문장이었다. 제시문 과제의 99\%를 일상 대화의 정확도로 읽을 수 없다는 뜻이다. 연결은 피부를 통과하는 유선 방식이었고, 돌봄 제공자가 매일 약 20분 동안 준비해야 했다.
+
+\textbf{음성과 운동의 다른 출력.} Wairagkar 외(2025)는 시도한 발화를 10밀리초 단위로 음성으로 합성했다. 듣는 이가 보기 여섯 개 가운데 고르는 과제에서는 평균 정확도가 94\%를 넘었지만, 보기를 주지 않고 받아쓰게 하면 단어 오류율의 중앙값이 43.75\%였다. Lorach 외(2023)의 뇌--척수 인터페이스는 만성 사지마비가 있는 한 사람이 서고 걷는 것을 도왔고, 안정성은 1년 동안 유지되었다. 한 출력에서의 성공이 다른 질환이나 인지 기능으로 옮겨 간다는 근거는 아니다.
+
+\textbf{같은 참가자라는 한계.} Card 외(2024), Wairagkar 외(2025), Card 외(2026)는 모두 BrainGate2 임상의 참가자 `T15' 한 사람을 다룬다. 논문은 세 편이지만 독립된 재현은 아니다. 다른 참가자의 근거로는 Willett 외(2023)와 Metzger 외(2023)가 있으나, 기록 방식과 오류율이 달라 합산하지 않았다.
+
+\textbf{혈관내 접근.} SWITCH 연구는 5명을 등록해 4명에게 기기를 이식했고, 4명 모두 12개월 추적에서 중대한 이상반응, 혈관 폐색, 기기 이동이 없었다(Mitchell 외, 2023). 후속 COMMAND는 6명을 등록한 초기 타당성 연구이며 등록부에 결과가 올라오지 않았다(ClinicalTrials.gov, 2026a). 피질내 접근과 혈관내 접근은 관측 해상도와 임상적 위험이 다르므로, 두 방식의 연구를 직접 비교 시험처럼 다루지 않는다.
+
+\textbf{비침습 접근.} 뇌파 기반 입력은 수술을 피할 수 있지만 실제 생활에서는 잡음, 재보정, 사용자 간 편차, 전극 관리가 문제가 된다. 침습 BCI의 성능 수치나 전극 접점 수를 비침습 제품의 목표로 곧바로 옮길 수 없다.
+
+\hypertarget{neuralink-darpauxc640-uxc911uxad6duxc758-uxc0acuxb840}{%
+\subsection{Neuralink, DARPA와 중국의 사례}\label{neuralink-darpauxc640-uxc911uxad6duxc758-uxc0acuxb840}}
+
+\textbf{Neuralink.} 회사는 N1 임플란트가 유연한 실 64가닥에 전극 1,024개를 둔다고 설명한다(Neuralink, 2024). 이는 유효한 단일세포 수나 오래 작동하는 채널 수가 아니다. 등록된 임상은 〈표 2〉와 같다. 회사는 2026년 11월 25일 LINK 개시에 대한 미국 식품의약국(FDA)의 승인을, 12월 23일 첫 참가자의 수술을 발표했다(Neuralink, 2026a, 2026b). 이는 임상시험을 시작해도 된다는 승인이며, 판매 허가나 검증된 효능이 아니다.
+
+\needspace{11\baselineskip}
+
+〈표 2〉 이식형 BCI 임상시험의 등록 현황 (2026년 12월 26일 확인)
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2281}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2456}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1754}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1754}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1754}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+시험(등록번호)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+단계
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+인원(명)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1차 완료 예정
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+상태
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+COMMAND (NCT05035823) & 초기 타당성 & 6 (실제) & 2024년 9월 (완료) & 모집 종료, 추적 중 \\
+PRIME (NCT06429735) & 초기 타당성 & 15 (예정) & 2027년 9월 & 모집 종료, 진행 중 \\
+VOICE (NCT07224256) & 초기 타당성, 말 복원 & 6 (예정) & 2028년 10월 & 모집 중 \\
+LINK (NCT07990801) & 중추(pivotal), ALS & 20 (예정) & 2028년 12월 & 모집 중 \\
+\end{longtable}
+
+자료: ClinicalTrials.gov(2026a, 2026b, 2026c, 2026d). 네 시험 모두 결과가 게시되지 않았다.
+
+LINK의 설계에서 두 가지를 눈여겨볼 필요가 있다. 비교군이 없고 각 참가자의 이식 전 상태와 비교하며, 안전성과 유효성의 1차 평가 시점이 이식 후 90일이다(ClinicalTrials.gov, 2026b). 따라서 1차 결과가 좋더라도 여러 해에 걸친 사용이나 기존 보조기기 대비 편익은 별도로 확인해야 한다.
+
+\textbf{DARPA.} 비수술 신경기술 과제인 N³는 신경조직 16 mm³ 안의 독립 채널 16개를 50밀리초 이내에 읽고 쓰는 것을 목표로 제시했다(DARPA, 연도미상a). NESD는 뉴런 100만 개 읽기, 10만 개 쓰기, 1천 개와의 양방향 동시 상호작용을 목표로 내걸었다(DARPA, 연도미상b). 이는 설계 목표이지 사람에게서 독립적으로 검증된 실적이 아니며, 과제가 끝났다는 사실도 목표 달성을 뜻하지 않는다. 그래서 시간 계산의 실측치로 쓰지 않았다.
+
+\textbf{중국.} 중국 국가약품감독관리국은 2026년 3월 보루이캉(博睿康, Neuracle)의 '이식형 뇌--컴퓨터 인터페이스 손 운동기능 보상 시스템'의 등록을 승인했다(상하이시 약품감독관리국, 2026; 신화망, 2026). 경수 손상으로 사지가 마비된 환자가 공기압 장갑으로 물건을 잡도록 돕는 기기다. 전극은 경막 바깥에 놓이며, 앞서 공개된 한 환자의 사전논문은 경막외 전극 8개를 쓴 가정 내 사용을 보고했다(Liu 외, 2024). 국가의료보장국은 이 제품에 의료소모품 코드를 부여했지만(국가의료보장국, 2026), 상하이시가 3월 24일부터 시행한 의료소모품 목록에는 관련 두 항목이 모두 '지급하지 않음(不支付)'으로 올라 있다(상하이시 의료보장국·위생건강위원회, 2026). 따라서 코드 부여가 전국 단일 급여율이나 언어·기기 제어의 범용 허가를 뜻하지는 않는다. 허가의 근거가 된 다기관 임상의 동료심사 논문은 확인하지 못했다. 이 사례는 이미 일어난 별개의 경로이므로, 7장의 2029--2034년은 '세계 최초 출시'의 예측이 아니다.
+
+\hypertarget{uxaddcuxc81cuxc640-uxc811uxadfcuxc131}{%
+\subsection{규제와 접근성}\label{uxaddcuxc81cuxc640-uxc811uxadfcuxc131}}
+
+FDA(2021)의 지침은 연구용 시험에서 판매 신청까지의 비임상·임상 고려사항을 다룬다. 이에 비추어 연구용 시험, 판매 승인, 보험 급여, 실제 기능 개선은 서로 다른 관문으로 보아야 한다. 비교 대상에는 시선추적, 스위치, 음성 보조기기처럼 일상에서 이미 쓰는 기기가 들어가야 한다. 실제로 Card 외(2026)의 참가자는 큰 격자 과제에서 신경 커서로 초당 1.67비트, 시선 제어로 2.59비트를 기록했다. 침습 기기가 모든 과제에서 앞서는 것은 아니다.
+
+이 글은 다음 항목을 나누어 기록할 것을 제안한다. 12개월 이상 집에서 쓴 시간, 재보정의 부담, 잘못 나간 명령과 복구 시간, 사생활 보호, 기기와 관련된 중대한 사건, 중단·제거와 그 사유, 환자와 돌봄 제공자가 실제로 얻은 편익이다. 긴급 정지, 의도하지 않은 발화의 수정과 삭제, 장비가 고장 났을 때의 대체 소통도 설계에 들어가야 한다.
+
+작은 연구를 과대 해석하지 않도록 산술 예시를 하나 든다. 독립된 참가자 20명을 같은 기간 끝까지 추적했고 사건이 한 건도 없었다는 \textbf{가상 조건}에서, 사건 확률의 단측 95\% 이항 상한은 \(1-0.05^{1/20}=13.91\%\)다. 같은 가정에서 상한을 1\% 아래로 낮추려면 299명이 필요하다. 이 값은 LINK의 결과도, 표본수 설계도 아니며, 시간에 따른 위험, 중도 탈락, 기관별 상관, 사고의 중증도를 무시한 단순 점검이다.
+
+\needspace{11\baselineskip}
+
+\hypertarget{uxacf5uxac1c-uxd2b9uxd5c8uxac00-uxb9d0uxd574-uxc8fcuxb294-uxac83}{%
+\section{공개 특허가 말해 주는 것}\label{uxacf5uxac1c-uxd2b9uxd5c8uxac00-uxb9d0uxd574-uxc8fcuxb294-uxac83}}
+
+〈표 3〉 검토한 특허공개 두 건
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+문헌과 공개일
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 확인한 기술 범위
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -250,164 +269,127 @@ electrode'다. 마지막 확인일은 2026년 12월 26일이다. 정량 실증 �
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Neuralink WO2020056179A1, 2020-03-19 {[}16{]} & 영상 인식으로 미세 기기
-위치를 찾고 삽입을 확인하는 시스템의 공개 & 사람에서의 정확도·장기
-안전성, 상용 기기의 구체 구현 \\
-Neuralink US20230148968A1, 2023-05-18 {[}17{]} & 이식 장치의 고분자
-외장과 전선 관통부에 관한 공개 & 실제 제조 수율·수명·채널당 손실, 제품
-탑재 여부 \\
+WO2020056179A1, 2020년 3월 19일 (Neuralink Corp., 2020) & 영상 인식으로 미세 전극과 바늘의 위치를 찾고 삽입을 확인하는 수술 시스템 & 사람에서의 정확도와 장기 안전성, 상용 기기의 구체적 구현 \\
+US20230148968A1, 2023년 5월 18일 (Neuralink Corp., 2023) & 이식 장치의 고분자 외장과 전선 관통부 & 제조 수율과 수명, 채널당 손실, 제품 탑재 여부 \\
 \end{longtable}
 
-두 문서는 \textbf{공개번호 기준}이다. A1 공개를 해당 국가의 유효
-등록이나 청구항 효력으로 해석하지 않았다. 공개에 제시된 실시형태를 환자
-결과로 보지 않았고, 특허 가족별 중복 계수, 심사 단계와 존속 여부,
-실시자유 검토는 하지 않았다. 장기 전망에는 특허 건수보다 동료심사 결과
-및 실패·제거 사례가 포함된 추적 자료를 우선했다. 특허는 관찰 가능한
-엔지니어링 병목(위치 정확도, 패키징 신뢰성)을 찾는 용도다.
+자료: 각 특허공개 원문을 바탕으로 필자 정리.
 
-\section{전뇌 에뮬레이션과 사후 디지털
-재현}\label{uxc804uxb1cc-uxc5d0uxbbacuxb808uxc774uxc158uxacfc-uxc0acuxd6c4-uxb514uxc9c0uxd138-uxc7acuxd604}
+두 문헌은 공개번호를 기준으로 읽었다. A1 공개를 유효한 등록이나 청구항의 효력으로 해석하지 않았고, 공개문에 적힌 실시형태를 환자 결과로 보지 않았다. 특허 가족의 중복, 심사 단계와 존속 여부, 실시 자유는 검토하지 않았다. 특허는 위치 정확도나 포장 신뢰성처럼 공학적 병목이 어디에 있는지 살피는 용도로만 썼고, 장기 전망에는 특허 건수보다 실패와 제거 사례까지 담은 추적 자료를 앞세웠다.
 
-\subsection{구조지도, 동적 모형, 사람 재현은 다른
-일이다}\label{uxad6cuxc870uxc9c0uxb3c4-uxb3d9uxc801-uxbaa8uxd615-uxc0acuxb78c-uxc7acuxd604uxc740-uxb2e4uxb978-uxc77cuxc774uxb2e4}
+\hypertarget{uxc804uxb1cc-uxc5d0uxbbacuxb808uxc774uxc158uxacfc-uxc0acuxd6c4-uxb514uxc9c0uxd138-uxc7acuxd604}{%
+\section{전뇌 에뮬레이션과 사후 디지털 재현}\label{uxc804uxb1cc-uxc5d0uxbbacuxb808uxc774uxc158uxacfc-uxc0acuxd6c4-uxb514uxc9c0uxd138-uxc7acuxd604}}
 
-성체 초파리 전뇌 지도는 뉴런 139,255개와 약 5천만 화학 시냅스를
-연결했다{[}18{]}. 이 자료를 사용한 계산 모형은 특정 감각 입력과 운동
-출력의 관계를 다뤘다{[}19{]}. 모든 행동, 모든 생애 기억 또는 주관 경험을
-설명한 시험은 아니다. 생쥐 MICrONS는 시각피질 약 1 mm³에 세포 약 20만,
-시냅스 약 5억, 활동 기록이 있는 뉴런 약 7.5만의 구조·기능 자원을
-공개했다{[}20{]}. 2026년 12월 생쥐 뇌 전역의 투사 회로 지도도
-발표됐다{[}33{]}. 이는 장거리 연결 양상을 보여 주는 뇌 전역 지도이며, 한
-개체의 모든 시냅스와 동적 상태를 확보한 기능 에뮬레이션은 아니다. 인간
-피질의 약 1 mm³ 절편은 약 5.7만 세포와 약 1.4 PB 영상 자료를
-산출했다{[}21{]}. 한 사람의 피질 일부와 전체 뇌, 조직 재구성과 실행
-가능한 모형, 동일한 과제를 푸는 모형과 동일한 개인은 각각 구별해야 한다.
+\hypertarget{uxad6cuxc870-uxc9c0uxb3c4-uxb3d9uxc801-uxbaa8uxd615-uxac1cuxc778uxc758-uxc7acuxd604uxc740-uxb2e4uxb978-uxc77cuxc774uxb2e4}{%
+\subsection{구조 지도, 동적 모형, 개인의 재현은 다른 일이다}\label{uxad6cuxc870-uxc9c0uxb3c4-uxb3d9uxc801-uxbaa8uxd615-uxac1cuxc778uxc758-uxc7acuxd604uxc740-uxb2e4uxb978-uxc77cuxc774uxb2e4}}
 
-본고의 전뇌 에뮬레이션 조작적 정의는 \textbf{한 개체에 특이적인 뇌
-모형을 구축한 뒤, 구축에 사용하지 않은 다양한 과제의 행동과 신경 반응을
-예측하고, 독립팀이 모형·확신도·실패 사례를 재현하는 것}이다. 구조만으로
-충분한지 검증하려면 같은 분할 자료로 ① 구조만 입력한 모형, ② 구조와 기능
-기록을 결합한 모형, ③ 행동 이력만으로 배운 모형을 비교한다. 비교 대상은
-사건을 외운 출력이 아닌 새 과업과 안전한 교란 뒤 반응이다. 일반화 오차,
-개체 간 오인율, 미측정 상태에 대한 신뢰구간을 함께 본다. 새 조건에서
-데이터로 구별되지 않는 서로 다른 모형이 있다면 뇌 상태는 그 관측만으로
-식별되지 않는다. 초파리 성공을 사람에게 외삽하지 않는 이유다.
+성체 암컷 초파리의 전뇌 지도는 뉴런 139,255개와 화학 시냅스 약 5천만 개를 담고 있다(Dorkenwald 외, 2024). 이 배선과 신경전달물질 정보로 만든 계산 모형은 먹이 섭취와 몸단장 회로에서 어떤 뉴런이 반응할지 예측했고, 일부 예측은 실험으로 확인되었다(Shiu 외, 2024). 모든 행동이나 평생의 기억, 주관적 경험을 설명한 시험은 아니다.
 
-\subsection{스케일 계산: 저장할 수 있는 것과 알아야 하는
-것}\label{uxc2a4uxcf00uxc77c-uxacc4uxc0b0-uxc800uxc7a5uxd560-uxc218-uxc788uxb294-uxac83uxacfc-uxc54cuxc544uxc57c-uxd558uxb294-uxac83}
+포유류에서는 아직 부분적이다. MICrONS Consortium(2025)은 생쥐 한 마리의 시각피질 약 1 mm³에서 세포 20만여 개, 시냅스 약 5억 개, 활동이 기록된 뉴런 약 7만 5천 개를 연결한 자료를 공개했다. 2026년 12월에는 생쥐 뇌 전역의 회로 지도가 나왔는데(Mitra 외, 2026), 미국 뇌 연구 사업의 세포조사 네트워크가 만든 투사 지도와 단일 뉴런 재구성을 종합한 것이다. 재구성된 뉴런은 약 2만 5천 개로(Allen Institute, 2026), 여러 개체의 장거리 연결 양상을 보여 준다. 한 개체의 모든 시냅스와 동적 상태를 확보한 기능 모형은 아니다. 사람에서는 측두피질 약 1 mm³에서 세포 약 5만 7천 개와 시냅스 약 1억 5천만 개를 재구성해 1.4 PB의 자료를 얻었다(Shapson-Coe 외, 2024). 피질의 일부와 전체 뇌, 재구성된 조직과 실행 가능한 모형, 같은 과제를 푸는 모형과 같은 개인은 각각 구별해야 한다.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{영상 외삽.} 인간 피질 샘플의 1.4 PB/mm³를 임의의 전체 조직
-  부피 100만 mm³에 그대로 곱하면 \textbf{1.4 ZB}다(십진 단위). 조직마다
-  밀도가 다르고 영상 방식·압축·재촬영·복제본이 달라지므로, 이 값은 저장
-  수요의 실측치나 하한이 아니다. 촬영 속도, 경계 연결, 교정 노동도 이
-  곱셈에 포함되지 않는다.
-\item
-  \textbf{그래프 표현.} 사람 뉴런 수 약 860억{[}22{]}에, 뉴런당 기록
-  링크 1천--1만 개 및 링크당 16바이트를 가정하면 \textbf{1.376--13.76
-  PB}다. 한 방향으로 저장하는 유효 그래프 레코드 수를 가정한다. 인덱스,
-  중복, 재구성 오차, 원본 영상, 시간에 따른 가중치와 세포 내부 상태는
-  제외한다.
-\item
-  \textbf{실시간 연산량 예시.} 링크당 사건률 1--10회/초, 사건당 10--100
-  연산을 독립 축으로 놓으면 \textbf{8.6×10¹⁴--8.6×10¹⁷ 연산/초}다. 단순
-  사건 모형의 양끝으로, 표준 FLOP/s나 GPU 구매량·의식에 필요한
-  연산량으로 변환하지 않았다. 메모리 이동과 동기화 비용이 지배적일 수
-  있다.
-\item
-  \textbf{계산 가능성과 식별 가능성.} 데이터센터는 저장·재생·모의실험을
-  할 수 있지만, 생전에 기록하지 않았고 사후에도 복원할 수 없는 정보를
-  추가 냉각이나 GPU로 알아내지는 못한다. 영상의 바이트 수가 작아졌더라도
-  그 압축이 개인 기억을 보존하는지는 별도 검증이 필요하다.
-\end{enumerate}
+이 글은 전뇌 에뮬레이션을 다음과 같이 조작적으로 정의한다. \textbf{한 개체에 특이적인 뇌 모형을 만든 뒤, 만들 때 쓰지 않은 다양한 과제에서 그 개체의 행동과 신경 반응을 예측하고, 독립된 팀이 모형과 확신도와 실패 사례를 재현하는 것}이다. 구조만으로 충분한지 확인하려면 같은 방식으로 나눈 자료로 (가) 구조만 입력한 모형, (나) 구조와 기능 기록을 결합한 모형, (다) 행동 이력만으로 학습한 모형을 비교한다. 비교는 외운 출력이 아니라 새 과제와 안전한 교란 뒤의 반응에서 하고, 일반화 오차, 다른 개체로 잘못 알아볼 비율, 측정하지 못한 상태의 불확실성을 함께 본다. 서로 다른 모형이 자료로 구별되지 않는다면, 그 관측만으로는 뇌의 상태를 식별할 수 없다. 초파리의 성공을 사람에게 외삽하지 않는 까닭이 여기에 있다.
 
-\subsection{사후 업로드는 세 가지로 나눠야
-한다}\label{uxc0acuxd6c4-uxc5c5uxb85cuxb4dcuxb294-uxc138-uxac00uxc9c0uxb85c-uxb098uxb220uxc57c-uxd55cuxb2e4}
+\needspace{11\baselineskip}
 
-\textbf{기록 기반 아바타.} 생전에 동의해 남긴 글·음성·영상에서 말투와
-기록을 재현하는 서비스는 현재 소프트웨어로 만들 수 있다{[}24{]}. 신규
-환각을 사실처럼 말하는 것, 고인의 의사로 대리 행동하는 것, 고인과
-상호작용한 생존자의 개인정보를 되살리는 것을 제한해야 한다. 표시 의무,
-생전의 명시적 동의·철회, 자료 제공자 권리, 접근자 제어와 폐기 절차를
-설계 요구사항으로 본다. 다만 국가별 유효한 법률 요건을 이 연구에서
-판단하지 않았다.
+\hypertarget{uxaddcuxbaa8-uxacc4uxc0b0-uxc800uxc7a5uxd560-uxc218-uxc788uxb294-uxac83uxacfc-uxc54cuxc544uxc57c-uxd558uxb294-uxac83}{%
+\subsection{규모 계산: 저장할 수 있는 것과 알아야 하는 것}\label{uxaddcuxbaa8-uxacc4uxc0b0-uxc800uxc7a5uxd560-uxc218-uxc788uxb294-uxac83uxacfc-uxc54cuxc544uxc57c-uxd558uxb294-uxac83}}
 
-\textbf{사후 조직 데이터로 개인 기능 재현.} BrainEx{[}23{]}는 사후
-돼지에서 일부 세포·순환 기능과 국소 활동을 보고했지만 전역 뇌 전기활동을
-관찰하지 못했다. 그것은 인간 개인 기억의 복원이나 각성이 아니다. 사망 전
-상태를 몰랐던 개체의 모형에 사후 생전 기록을 대입하면 정답 노출을 막기
-어렵다. 사망 전에 독립 평가 항목과 접근권을 정하고, 연구팀이 보지 못한
-자료에서만 비교하는 설계가 먼저 필요하다. 보존의 가능성이나 장기 storage
-계약은 인격 복원 보증이 아니다.
-
-\textbf{의식 또는 동일 인격의 연속.} 원래 사람이 의식적으로 계속
-존재한다는 주장은 행동 모사가 참이어도 자동 도출되지 않는다. 같은
-기록으로 두 개의 모델을 실행할 수 있다는 점만으로도 행동 일치와 수적
-동일성은 별도 문제다. 대상을 구별하는 합의된 관측 기준이 없으므로, 특정
-연도·성공 확률·필요 자금은 제시하지 않는다. 전뇌 연구 로드맵{[}25{]}은
-기술 분해를 위한 참고 문헌이지 실현을 증명하는 자료가 아니다.
-
-\section{시간 시나리오와 예측을 갱신하는
-조건}\label{uxc2dcuxac04-uxc2dcuxb098uxb9acuxc624uxc640-uxc608uxce21uxc744-uxac31uxc2e0uxd558uxb294-uxc870uxac74}
+〈표 4〉 인간 전뇌를 가정한 규모 계산
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1613}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3226}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1935}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3226}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+항목
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+입력(가정 포함)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+결과
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+포함하지 않은 것
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+원본 영상 & 1.4 PB/mm³ × 100만 mm³ & 1.4 ZB & 조직별 밀도 차이, 압축, 재촬영, 복제본, 교정 노동 \\
+그래프 표현 & 뉴런 860억 개 × 링크 1천--1만 개 × 16바이트 & 1.376--13.76 PB & 색인, 중복, 재구성 오차, 시간에 따른 가중치, 세포 내부 상태 \\
+사건 기반 연산 & 위 링크 × 초당 1--10회 × 사건당 10--100연산 & \(8.6\times10^{14}\)--\(8.6\times10^{17}\) 연산/초 & 메모리 이동과 동기화 비용 \\
+\end{longtable}
+
+자료: 필자 계산(\texttt{verify.py}). 영상 자료량은 Shapson-Coe 외(2024), 뉴런 수는 Azevedo 외(2009)의 861억 ± 81억 개를 반올림했다. 전체 부피, 링크 수, 바이트 수, 사건률은 가정이다. 단위는 십진법이다.
+
+영상 외삽은 피질 한 조각의 값을 뇌 전체에 그대로 곱한 것으로, 저장 수요의 실측치도 하한도 아니다. 연산량은 단순 사건 모형의 양 끝이며, 표준 FLOP/s나 GPU 구매량, 의식에 필요한 연산량으로 바꾸지 않았다. 더 근본적인 제약은 계산 능력이 아니라 식별 가능성이다. 데이터센터는 자료를 저장하고 모의실험을 할 수 있지만, 생전에 기록하지 않았고 사후에도 복원할 수 없는 정보를 장비를 늘려 알아낼 수는 없다. 자료의 크기를 줄였다면 그 압축이 개인의 기억을 보존하는지도 따로 검증해야 한다.
+
+\hypertarget{uxc0acuxd6c4-uxc7acuxd604uxc740-uxc138-uxac00uxc9c0uxb85c-uxb098uxb204uxc5b4uxc57c-uxd55cuxb2e4}{%
+\subsection{사후 재현은 세 가지로 나누어야 한다}\label{uxc0acuxd6c4-uxc7acuxd604uxc740-uxc138-uxac00uxc9c0uxb85c-uxb098uxb204uxc5b4uxc57c-uxd55cuxb2e4}}
+
+\textbf{기록 기반 아바타.} 생전에 동의하고 남긴 글, 음성, 영상으로 말투와 기록을 재현하는 서비스는 현재의 소프트웨어로 만들 수 있다(Hollanek과 Nowaczyk-Basińska, 2024). 지어낸 내용을 사실처럼 말하는 것, 고인의 의사인 듯 대신 행동하는 것, 고인과 교류한 생존자의 개인정보를 드러내는 것은 제한해야 한다. 인공지능이라는 표시, 생전의 명시적 동의와 철회, 자료 제공자의 권리, 접근 통제와 폐기 절차를 설계 요건으로 본다. 나라별 법률 요건은 이 글에서 판단하지 않았다.
+
+\textbf{사후 조직을 이용한 개인 기능의 재현.} 사후 최대 4시간이 지난 돼지 뇌에서 미세순환과 일부 세포 기능, 자발적 시냅스 활동을 되살린 연구가 있으나, 뇌 전체의 전기 활동은 관찰되지 않았다(Vrselja 외, 2019). 이는 사람의 기억 복원이나 각성이 아니다. 사망 전 상태를 따로 기록해 두지 않은 채 사후에 생전 기록으로 모형을 맞추면, 학습에 쓴 답으로 모형을 평가하는 일을 막기 어렵다. 먼저 사망 전에 독립된 평가 항목과 접근 권한을 정하고, 연구팀이 보지 못한 자료로만 비교하는 설계가 필요하다. 조직을 보존할 수 있다거나 장기 보관 계약을 맺었다는 사실은 인격의 복원을 보증하지 않는다.
+
+\textbf{의식 또는 동일 인격의 연속.} 행동을 완벽히 모사하더라도 원래 사람이 의식을 지닌 채 계속 존재한다는 결론은 저절로 나오지 않는다. 같은 기록으로 모형 두 개를 동시에 실행할 수 있다는 점만 보아도, 행동의 일치와 수적 동일성은 별개의 문제다. 이를 가를 합의된 관측 기준이 없으므로 연도, 성공 확률, 필요한 자금을 제시하지 않는다.
+
+\needspace{11\baselineskip}
+
+\hypertarget{uxc2dcuxac04-uxc2dcuxb098uxb9acuxc624uxc640-uxac31uxc2e0-uxc870uxac74}{%
+\section{시간 시나리오와 갱신 조건}\label{uxc2dcuxac04-uxc2dcuxb098uxb9acuxc624uxc640-uxac31uxc2e0-uxc870uxac74}}
+
+〈표 5〉 목표별 증거의 위치와 시간 해석
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2208}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2597}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2597}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2597}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 목표
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 2026년 증거의 위치
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-시간 해석·다음 갱신 신호
+시간 해석
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+갱신 조건
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-중증 마비의 기기 제어 & 초기 타당성 및 회사 발표 기준 중추 임상 개시 &
-\textbf{2029--2034년}, 미국의 제한 적응증 평가·심사 준비 시나리오.
-다기관 결과와 안전성 공개 시 갱신 \\
-제한 적응증의 실시간 말 복원 & 단일·소수 환자 연구와 후속 독립 사용 연구
-& \textbf{2030년대 검토 과제}. 기관 간 재현, 12개월 이상의 가정 사용,
-일반화·대체기기 대비 편익이 전제. 제품별 연도 미산정 \\
-일반인의 범용 인지 향상 & 한정된 입력·출력 과업에서의 연구가 중심 & 시점
-미산정. 장기 위험과 순편익을 별도로 입증해야 함 \\
-포유류 전뇌의 검증 가능한 기능 모형 & 부분 뇌 기능 지도와 일부 과제 모형
-& \textbf{2030년대 연구 관문}. 전뇌 데이터 수집과 독립 개체에서 교란
-반응 예측을 시험할 시기이지 완성 예측이 아님 \\
-인간 개인의 전뇌 모형·사후 조직에서의 기억 재현 & 인간 절편 구조 성과와
-별개. 개인 단위 검증 근거 미확인 & 날짜 없음. 데이터의 충분성·손실·개인
-구별·독립 재현이 선행 \\
-기록 기반 사후 아바타 & 소프트웨어로 구현 가능 & 현재. 동의·오류·종료
-설계가 제약이며, 의식의 생존과 무관 \\
-의식 이전·동일 인격 지속 & 구별 가능한 검증 시험이 확립되지 않음 & 날짜
-없음. 기술적 모사 성공과 별개 \\
+중증 마비의 기기 제어 & 초기 타당성 연구, 중추 임상 개시 & 2029--2034년. 미국의 제한 적응증 심사 준비 시나리오 & 다기관 결과와 안전성 공개 \\
+제한 적응증의 실시간 말 복원 & 소수 참가자 연구, 한 명의 19개월 가정 사용 & 2030년대의 검토 과제. 제품별 연도 미산정 & 기관 간 재현, 12개월 이상 가정 사용, 대체기기 대비 편익 \\
+일반인의 인지 향상 & 한정된 입력·출력 과업의 연구 & 미산정 & 장기 위험과 순편익의 별도 입증 \\
+포유류 전뇌의 검증 가능한 기능 모형 & 부분 뇌의 구조·기능 지도 & 2030년대의 연구 관문. 완성 예측 아님 & 독립된 개체에서 교란 반응 예측 \\
+개인의 전뇌 모형, 사후 조직의 기억 재현 & 개인 단위의 검증 근거를 확인하지 못함 & 날짜 없음 & 자료의 충분성, 개인 구별, 독립 재현 \\
+기록 기반 사후 아바타 & 소프트웨어로 구현 가능 & 현재 & 동의, 오류, 종료의 설계 \\
+의식 이전, 동일 인격의 지속 & 구별할 시험이 확립되지 않음 & 날짜 없음 & 관측 가능한 판정 기준의 합의 \\
 \end{longtable}
 
-시나리오의 계산식은 \(t=2028+d\), \(d\in\{1,3,6\}\)년이다. 2028년은 LINK
-등록의 \textbf{예정 1차 완료}이지 판매 일정이 아니다. \(d\)는 데이터
-성숙·추가 증거·심사 준비의 분석 가정이지 규제기관 처리 기한의 측정값이
-아니다. 예정일이 2년 밀리면 같은 조건 아래 산출 연도도 2년 밀린다. 반복
-수술, 사용 중단 또는 장기 품질 문제가 확인되면 지연으로만 표현하지 말고
-\textbf{실패·중단} 가지를 둔다. 언어 복원과 포유류 관문은 연구 목표
-시기일 뿐 위 식으로 추정한 값이 아니다. 미국의 이정표를 한국 인허가나
-건강보험 이용 시기로 대체하지 않았다.
+자료: 필자 작성.
 
-\section{자원 모형: 인력·기업·시설의 하향식 비교와 상향식
-비용}\label{uxc790uxc6d0-uxbaa8uxd615-uxc778uxb825uxae30uxc5c5uxc2dcuxc124uxc758-uxd558uxd5a5uxc2dd-uxbe44uxad50uxc640-uxc0c1uxd5a5uxc2dd-uxbe44uxc6a9}
+첫 행의 계산식은 다음과 같다.
 
-\subsection{과거 투자 관측치: 서로 더할 수
-없다}\label{uxacfcuxac70-uxd22cuxc790-uxad00uxce21uxce58-uxc11cuxb85c-uxb354uxd560-uxc218-uxc5c6uxb2e4}
+\[t = 2028 + d,\qquad d\in\{1,3,6\}\ \text{(년)}\]
+
+2028년은 LINK 등록자료의 \textbf{예정} 1차 완료연도이지 판매 일정이 아니다. \(d\)는 자료의 성숙, 추가 증거, 심사 준비에 걸리는 시간을 가정한 값이며, 규제기관의 처리 기간을 측정한 값이 아니다. 예정일이 2년 밀리면 결과도 2년 밀린다. 반복 수술, 사용 중단, 장기 품질 문제가 확인되면 이를 지연으로만 처리하지 말고 \textbf{실패·중단}의 갈래를 따로 두어야 한다. 둘째 행과 넷째 행의 시기는 연구 목표이지 이 식으로 얻은 값이 아니다. 미국의 이정표를 한국의 인허가나 건강보험 적용 시기로 바꾸어 읽어서도 안 된다.
+
+\needspace{11\baselineskip}
+
+\hypertarget{uxc790uxc6d0-uxbaa8uxd615-uxacfcuxac70-uxd22cuxc790uxc561uxacfc-uxc0c1uxd5a5uxc2dd-uxbe44uxc6a9}{%
+\section{자원 모형: 과거 투자액과 상향식 비용}\label{uxc790uxc6d0-uxbaa8uxd615-uxacfcuxac70-uxd22cuxc790uxc561uxacfc-uxc0c1uxd5a5uxc2dd-uxbe44uxc6a9}}
+
+\hypertarget{uxacfcuxac70-uxd22cuxc790uxc561uxc740-uxc11cuxb85c-uxb354uxd560-uxc218-uxc5c6uxb2e4}{%
+\subsection{과거 투자액은 서로 더할 수 없다}\label{uxacfcuxac70-uxd22cuxc790uxc561uxc740-uxc11cuxb85c-uxb354uxd560-uxc218-uxc5c6uxb2e4}}
+
+〈표 6〉 공개된 투자 관측치 (당시 명목 금액)
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3134}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3433}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3433}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 관측치
@@ -420,333 +402,223 @@ Neuralink US20230148968A1, 2023-05-18 {[}17{]} & 이식 장치의 고분자
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-NIH BRAIN Initiative {[}26{]} & FY2023 약 6.8억 달러, FY2024 4.02억
-달러, FY2026 운영계획 약 4.294억 달러 {[}34{]} & 미국 연방의 각 회계연도
-광범위 뇌과학 배정액. BCI 한 회사 또는 완성 기술의 원가 아님 \\
-EU Human Brain Project {[}27{]} & 약 10년 총 6.07억 유로, 이 중 EU
-4.06억 유로 & 협력기관 부담 포함한 전체 금액. EU 몫을 총액에 다시 더하지
-않음 \\
-Neuralink Series E {[}28{]} & 2025년 6월 공시 6.50억 달러 & 민간 투자
-라운드 조달액. 당기 지출·누적비용·임상 한 건의 비용이 아님 \\
+미국 NIH BRAIN Initiative & 2023 회계연도 6억 8,000만 달러, 2024 회계연도 4억 200만 달러, 2026 회계연도 4억 2,938만 달러 & 회계연도별 뇌과학 배정액(2026년은 운영계획). BCI 한 기업이나 완성 기술의 원가가 아님 \\
+유럽연합 Human Brain Project & 약 10년간 총 6억 700만 유로, 이 가운데 EU 4억 600만 유로 & 협력기관 부담을 포함한 총액. EU 몫을 총액에 다시 더하지 않음 \\
+Neuralink 시리즈 E & 2025년 6월 6억 5,000만 달러 & 민간 투자 조달액. 지출액이나 임상 한 건의 비용이 아님 \\
 \end{longtable}
 
-이 표는 당시 명목화폐다. 물가·환율을 적용해 다음 표와 동일한 가격으로
-합치지 않았다. 산학 자금과 동일 자금의 재교부가 중복되기 때문에
-관측치로부터 투자 대비 BCI 성능 증가의 계수를 추정하지 않는다.
-FY2023→FY2024의 변화에는 법률로 예정된 보충 재원 변화가
-포함된다{[}26{]}.
+자료: NIH BRAIN Initiative(2026), NIH(2026b), European Commission(2023), Neuralink(2025).
 
-\subsection{약정 인력과 장비를 바꾸어 볼 수 있는 상향식
-모형}\label{uxc57duxc815-uxc778uxb825uxacfc-uxc7a5uxbe44uxb97c-uxbc14uxafb8uxc5b4-uxbcfc-uxc218-uxc788uxb294-uxc0c1uxd5a5uxc2dd-uxbaa8uxd615}
+BRAIN Initiative 예산이 2023년에서 2024년 사이 줄어든 까닭은 기본 예산이 2억 3,000만 달러로 유지된 반면 「21세기 치료법」(21st Century Cures Act) 재원이 4억 5,000만 달러에서 1억 7,200만 달러로 미리 정해진 대로 감소했기 때문이다(NIH BRAIN Initiative, 2026). 성과가 나빠져 삭감된 것으로 읽으면 안 된다. 세 관측치는 통화, 기간, 포함 범위가 다르고 같은 자금이 다시 교부되었을 수 있으므로, 합산하거나 투자액 대비 성능 증가의 계수를 추정하지 않았다.
 
-가격은 \textbf{2026년 달러 기준의 계획 입력}이며, 미국·유럽 규모의 국제
-컨소시엄을 상정했다. 직군별 연 부담액(급여·지원·고용주 부담 포함, 간접비
-전)은 교수/책임연구자 20만, 대학원생 7.5만, 엔지니어 18만,
-임상·운영·검수 14.5만 달러로 둔다. 대학원생의 7.5만 달러는 실제 수령
-장학금이 아니라 등록금·보험·지원 비용까지 포괄하는 모형 입력이다. NIH
-NRSA의 항목 분리{[}29{]}와 BLS 직종 자료{[}30{]}는 그 차이를 설명하는
-참고이며, 표의 단가 자체가 그 자료의 평균이라는 뜻은 아니다.
+\hypertarget{uxc0c1uxd5a5uxc2dd-uxbaa8uxd615uxc758-uxc2dduxacfc-uxc785uxb825}{%
+\subsection{상향식 모형의 식과 입력}\label{uxc0c1uxd5a5uxc2dd-uxbaa8uxd615uxc758-uxc2dduxacfc-uxc785uxb825}}
 
-\(T\)는 사업 햇수, \(x_j\)는 직군 연평균 전일제 환산(FTE), \(w_j\)는 연
-부담액, \(I,D,Q\)는 매년 장비·데이터·독립 감사 비용이다. \(n\)은 전 기간
-등록 인원, \(k\)는 참가자당 외부 기관 비용(내부 인건비와 중복 제외),
-\(i\)는 간접비, \(r\)은 예비비다.
+가격은 2026년 달러를 기준으로 한 \textbf{계획 입력}이며, 미국과 유럽 규모의 국제 컨소시엄을 상정했다. 1인당 연 부담액(급여, 지원금, 고용주 부담을 포함하고 간접비는 제외)은 교수·책임연구자 20만 달러, 대학원생 7만 5천 달러, 엔지니어 18만 달러, 임상·운영·검수 인력 14만 5천 달러로 두었다.
+
+이 입력은 공개 자료의 평균이 아니라 여유를 둔 값이다. 비교하자면 NIH의 2026 회계연도 박사과정 지원은 생활비 29,364달러, 등록금 최대 16,000달러, 부대비용 4,750달러로 합계가 최대 50,114달러다(NIH, 2026a). 미국 생체의공학 엔지니어의 2025년 5월 연봉 중앙값은 109,370달러로(U.S. Bureau of Labor Statistics, 2026), 모형의 엔지니어 부담액은 그 약 1.65배다. 입력을 낮추고 싶다면 \texttt{scenarios.csv}와 단가를 바꾸어 다시 계산하면 된다.
+
+\(T\)는 사업 햇수, \(x_j\)는 직군 \(j\)의 연평균 전일제 환산 인원(FTE), \(w_j\)는 연 부담액, \(I\), \(D\), \(Q\)는 매년의 장비, 데이터, 독립 감사 비용이다. \(n\)은 전 기간의 등록 인원, \(k\)는 참가자 1인당 외부 기관 비용(내부 인건비와 중복 제외), \(i\)는 간접비율, \(r\)은 예비비율이다.
 
 \[
-C=\left[T\left(\sum_j w_j x_j+I+D+Q\right)+nk\right](1+i)(1+r).
+C=\left[T\left(\sum_j w_j x_j+I+D+Q\right)+nk\right](1+i)(1+r)
 \]
 
+\needspace{11\baselineskip}
+
+〈표 7〉 계획 사례별 입력
+
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3239}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0845}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2676}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0845}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2394}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 계획 사례
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-기간
+기간(년)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-교수·대학원생·엔지니어·운영 FTE
+교수 / 대학원생 / 엔지니어 / 운영 (FTE)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-등록 규모
+등록(명)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-연 장비·데이터·감사 (백만 달러)
+장비 / 데이터 / 감사 (백만 달러/년)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-과거형 단일기관 개념검증 & 3년 & 4 / 10 / 12 / 8 & 15 & 1.8 / 0.8 /
-0.4 \\
-현재형 다기관 임상 연구 & 5년 & 8 / 24 / 45 / 25 & 60 & 5 / 2 / 2 \\
-미래형 제한 적응증 보급 검증 & 6년 & 12 / 40 / 90 / 65 & 220 & 12 / 5 /
-6 \\
-미래형 전뇌 연구 관문 & 8년 & 45 / 180 / 260 / 100 & 임상등록 미가정 &
-80 / 45 / 8 \\
+단일기관 개념검증 & 3 & 4 / 10 / 12 / 8 & 15 & 1.8 / 0.8 / 0.4 \\
+현재형 다기관 임상 연구 & 5 & 8 / 24 / 45 / 25 & 60 & 5 / 2 / 2 \\
+제한 적응증 보급 검증 & 6 & 12 / 40 / 90 / 65 & 220 & 12 / 5 / 6 \\
+전뇌 연구 관문 & 8 & 45 / 180 / 260 / 100 & 가정하지 않음 & 80 / 45 / 8 \\
 \end{longtable}
 
-과거형은 실제 과거 지출이 아니라 \textbf{작은 실증팀을 같은 달러로 다시
-꾸린다면}의 반사실적 계획이다. 등록 15/60/220명은 공사·운영 예산
-입력이지 실제 시험의 검정력 산정 결과가 아니다. \(k\)는 과거형 5만, 임상
-확대형 두 사례는 10만 달러로 둔다. 전뇌 행은 동물·공개 데이터 기반 기능
-모형, 일부 인체 자료의 구조--기능 비교, 데이터 검수·실패 분석 등
-\textbf{연구 관문에만} 적용한다. 인간 전뇌 표본이나 사후 업로드의
-구매·운영비로 해석하지 않는다.
+자료: 필자 가정(\texttt{scenarios.csv}).
 
-기준은 \(i=20\%\), \(r=15\%\). 낮은 사례는 인건비 0.80배, 비인건·외부
-비용 0.65배, 간접 15\%, 예비 10\%. 높은 사례는 각각 1.25배, 1.60배,
-30\%, 25\%다. 이 범위는 신뢰구간이 아니며, 금리·물가 및 반복 실패로 인한
-다년 지연을 별도로 할인하지 않았다. 20\% 간접비는 모든 나라와 기관에
-동일한 회계 규칙이라는 주장도 아니다.
+단일기관 사례는 과거의 실제 지출이 아니라 작은 실증팀을 지금 달러로 다시 꾸린다면 얼마가 드는지 묻는 반사실적 계획이다. 등록 인원 15명, 60명, 220명은 예산 입력이지 검정력을 계산해 얻은 표본수가 아니다. \(k\)는 단일기관 사례에 5만 달러, 두 임상 확대 사례에 10만 달러로 두었다. 전뇌 사례는 동물과 공개 자료에 기반한 기능 모형, 일부 인체 자료의 구조--기능 비교, 자료 검수와 실패 분석 같은 \textbf{연구 관문에만} 적용한다. 인간 전뇌 표본이나 사후 업로드의 비용이 아니다.
+
+기준값은 \(i=20\%\), \(r=15\%\)다. 낮은 사례는 인건비 0.80배, 비인건비와 외부 비용 0.65배, 간접비 15\%, 예비비 10\%이고, 높은 사례는 각각 1.25배, 1.60배, 30\%, 25\%다. 이 범위는 신뢰구간이 아니다. 물가, 금리, 반복 실패에 따른 여러 해의 지연은 반영하지 않았다.
+
+\needspace{11\baselineskip}
+
+\hypertarget{uxacb0uxacfc}{%
+\subsection{결과}\label{uxacb0uxacfc}}
+
+〈표 8〉 계획 사례별 비용과 인력
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2754}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2899}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1159}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1449}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 계획 사례
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-낮음 / 기준 / 높음 (백만 달러)
+비용: 낮음 / 기준 / 높음 (백만 달러)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-교수·대학원생 인원 환산
+교수 / 대학원생 (명)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-기업팀 단위
+기업팀 (단위)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-유효 연구시간 지표
+가중 연구시간 (만 시간)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-과거형 단일기관 & 22.80 / 33.62 / 55.03 & 10 / 14명 & 1 & 14.57만 h \\
-현재형 다기관 & 118.47 / 174.74 / 286.21 & 20 / 32명 & 3 & 72.03만 h \\
-미래형 보급 검증 & 319.94 / 477.69 / 794.12 & 30 / 54명 & 5 & 171.76만
-h \\
-전뇌 연구 관문 & 1,553.32 / 2,393.47 / 4,128.15 & 113 / 240명 & 13 &
-682.18만 h \\
+단일기관 개념검증 & 22.80 / 33.62 / 55.03 & 10 / 14 & 1 & 14.57 \\
+현재형 다기관 임상 연구 & 118.47 / 174.74 / 286.21 & 20 / 32 & 3 & 72.03 \\
+제한 적응증 보급 검증 & 319.94 / 477.69 / 794.12 & 30 / 54 & 5 & 171.76 \\
+전뇌 연구 관문 & 1,553.32 / 2,393.47 / 4,128.15 & 113 / 240 & 13 & 682.18 \\
 \end{longtable}
 
-환산은 교수 1인당 과제 투입 0.40 FTE, 대학원생 1인당 0.75 FTE를 적용하고
-올림했다. 이는 시점별 인원으로, 이직과 교체를 포함하는 누적 인원이
-아니다. 기업팀 단위는 엔지니어 FTE의 60\%를 기업이 맡고 팀당 연 12 FTE를
-공급한다는 가정에서 올림했다. 한 기업이 여러 팀을 맡을 수 있어 기업 법인
-수가 아니며, 제조·품질·계산·데이터 인프라 역할의 분담을 고려해야 한다.
-이미 인건비 항목에 든 기업 공수를 예산에 다시 더하지 않는다.
+자료: 필자 계산(\texttt{verify.py}).
 
-인지자원은 지능이나 인재 품질 대신 \textbf{가중 투입시간}으로만
-표시했다. 연 1,760시간에 직군별 연구 관련 업무 비중 70/100/80/65\%를
-곱해 사업연수만큼 누적했다. 학습·감독 부담, 중복 실험, 조율 손실이
-커지면 같은 시간이 더 적은 유효 성과로 이어질 수 있다. 현재형 기준을
-예로 들면 인건비는 연 1,512.5만 달러로, 기간 총 인건비 7,562.5만 달러에
-기타 직접비 5,100만 달러를 더하고 간접·예비비를 적용해 1억 7,474만
-달러가 된다. 한국 적용 시에는 인건비·장비 수입·병원 계약·전력·환율을
-각각 바꿔야 한다. 이번 산식은 판매 가격이나 사업성 평가가 아니다.
+현재형 다기관 연구를 예로 들면, 인건비는 연 1,512만 5천 달러로 5년 동안 7,562만 5천 달러다. 여기에 기타 직접비 5,100만 달러를 더하고 간접비와 예비비를 적용하면 1억 7,474만 달러가 된다.
 
-\subsection{계량경제학으로
-발전시키려면}\label{uxacc4uxb7c9uxacbduxc81cuxd559uxc73cuxb85c-uxbc1cuxc804uxc2dcuxd0a4uxb824uxba74}
+인원은 교수 1인이 과제에 0.40 FTE, 대학원생 1인이 0.75 FTE를 쓴다고 보고 올림했다. 한 시점의 인원이며, 이직과 교체를 포함한 누적 인원이 아니다. 기업팀은 엔지니어 FTE의 60\%를 기업이 맡고 한 팀이 연 12 FTE를 공급한다는 가정에서 올림한 단위로, 기업의 수가 아니다. 이미 인건비에 들어 있으므로 예산에 다시 더하지 않는다. 가중 연구시간은 연 1,760시간에 직군별 연구 비중 70\%, 100\%, 80\%, 65\%(교수, 대학원생, 엔지니어, 운영 순)를 곱해 사업 기간만큼 누적한 값이며, 인재의 질이나 지능을 뜻하지 않는다.
 
-실제 관측 단위를 \textbf{프로젝트×연도}로 둔다. NIH RePORTER·CORDIS
-공공과제의 승인액·연간 지급액·실지출, 기업의 공개된 조달·투자 시점,
-시험대상 수와 결과, 장비 가동률과 유효 데이터량, 연구진 FTE를 구분한다.
-투입은 불변가격으로 환산하되 지원금과 자부담의 재교부를 제거한다. 결과는
-물리적 전극 수보다 유효 기록 채널의 장기 유지, 가정 사용일, 보조기기
-대안 대비 편익, 독립 검증 가능한 재구성 부피를 우선한다. 중단 연구도
-표본에 남기고 결과 미공개는 0이 아니라 결측 또는 우측 검열로 처리한다.
+전뇌 연구 관문의 기준값 23억 9,347만 달러를 인간 전뇌 지도의 비용으로 읽어서는 안 된다. Zanichelli 외(2025)의 요약 자료는 사람 전뇌 커넥톰의 비용 문턱만 1,000억 달러로 들어, 이 글의 관문 예산보다 약 42배 크다. 두 값은 대상이 다르다. 앞의 값은 완성된 배선 지도의 비용이고, 이 글의 값은 어느 해상도의 측정이 어떤 행동을 예측하는지 시험하는 비용이다. 한국에 적용할 때는 인건비, 장비 수입, 병원 계약, 전력, 환율을 각각 바꾸어야 하며, 이 식은 판매 가격이나 사업성을 평가하지 않는다.
 
-기술별 성과 \(Y_{it}\)에 로그 실지출·FTE·시설 가동량의 시차를 붙이고,
-프로젝트 및 연도 고정효과를 둔 패널 및 관문 도달의 생존분석을 후보로
-삼는다. 실지출이나 인력이 높았다는 상관은 우수한 과제의 선발, 자금 조달
-여건, 규제·질환과 섞일 수 있다. 공모 점수 문턱 근처의 배정이 공개되고
-조작·동시 충격을 배제할 수 있을 때만 회귀불연속을 검토한다. 예산 충격
-전후 비교는 사업 간 평행 추세와 자료 누락을 점검해야 한다. 본고에는 이런
-식별이 가능한 패널이 없어 회귀계수·인과효과를 \textbf{추정하지 않았다}.
+\hypertarget{uxacc4uxb7c9uxbd84uxc11duxc73cuxb85c-uxbc1cuxc804uxc2dcuxd0a4uxb824uxba74}{%
+\subsection{계량분석으로 발전시키려면}\label{uxacc4uxb7c9uxbd84uxc11duxc73cuxb85c-uxbc1cuxc804uxc2dcuxd0a4uxb824uxba74}}
 
-\section{결론과 한계}\label{uxacb0uxb860uxacfc-uxd55cuxacc4}
+관측 단위는 \textbf{프로젝트×연도}로 둔다. 공공 과제는 NIH RePORTER와 CORDIS에서 승인액, 연간 지급액, 실지출을, 기업은 공개된 조달과 투자 시점을 모으고, 참가자 수와 결과, 장비 가동률, 유효 자료량, 연구진 FTE를 나누어 기록한다. 투입은 불변가격으로 바꾸고 재교부된 자금을 뺀다. 결과 변수는 전극 수보다 유효 채널의 장기 유지, 가정 사용일, 대체기기 대비 편익, 독립적으로 검증할 수 있는 재구성 부피를 앞세운다. 중단된 연구도 표본에 남기고, 공개되지 않은 결과는 0이 아니라 결측이나 우측 검열로 처리한다.
 
-가장 가까운 실용 기술은 중증 마비에서의 제한적 디지털 제어와 맞춤형
-의사소통이다. 사용성은 전극 수 경쟁만으로 결정되지 않으며, 실가정 장기
-시험·기기 관리·대체 접근성이 핵심이다. 전뇌 연구의 자금은 사람의 마음을
-완성한다고 약속하기보다, 어느 측정 해상도가 어떤 행동을 예측하는지
-검증하는 관문별 계약으로 집행하는 편이 타당하다. 기록 기반 아바타의
-사업성이 높아져도 사후 의식 이전의 증거는 늘어나지 않는다.
+추정 방법으로는 기술별 성과에 실지출, FTE, 시설 가동량의 시차를 붙인 고정효과 패널 모형과 관문 도달의 생존분석을 후보로 본다. 지출이나 인력이 많은 과제의 성과가 좋더라도, 이는 우수한 과제의 선발, 자금 조달 여건, 규제와 질환의 차이와 섞여 있을 수 있다. 회귀불연속은 공모 점수의 문턱 근처 배정이 공개되고 조작과 동시 충격을 배제할 수 있을 때만, 예산 충격의 전후 비교는 평행 추세와 자료 누락을 점검한 뒤에만 쓴다. 이 글에는 그런 패널이 없으므로 회귀계수나 인과효과를 \textbf{추정하지 않았다}.
 
-다음 개정에서 우선 확인할 항목은 (1) LINK 예정일과 공개 결과, (2) 서로
-다른 기관·참가자에서의 장기 말 복원 비교, (3) 포유류 전뇌 모형의 비공개
-과제·교란 예측, (4) 데이터·교정의 유효 단가와 실제 FTE다. 신규 증거가
-목표를 앞당길 수 있지만 안전성·복원 불가능성도 반영해 전망을 늦추거나
-지울 수 있다. 모형과 원고의 과학적 심사는 아직 동료평가가 아니다. 재현
-파일은 산술과 단위, 가정의 전파를 검증할 뿐 임상이나 미래의 실현 여부를
-검증하지 않는다.
+\hypertarget{uxacb0uxb860}{%
+\section{결론}\label{uxacb0uxb860}}
 
-\section{참고문헌과 근거
-레지스트리}\label{uxcc38uxace0uxbb38uxd5ccuxacfc-uxadfcuxac70-uxb808uxc9c0uxc2a4uxd2b8uxb9ac}
+연구문제에 대한 답을 정리하면 다음과 같다. 첫째, 임상 자료가 보여 주는 가장 앞선 기능은 중증 마비 환자의 제한적 기기 제어와 말 복원이다. 한 참가자는 연구진 없이 19개월 동안 집에서 말 복원 BCI를 썼다. 그러나 핵심 논문들이 같은 참가자에 기대고 있어, 다음 관문은 더 높은 정확도가 아니라 다른 기관과 다른 참가자에서의 재현이다. 둘째, 전뇌 에뮬레이션은 개체 특이적 모형이 새 과제와 교란에서 예측에 성공하는지를 먼저 검증해야 한다. 측정하지 않은 상태는 계산 자원을 늘려도 식별되지 않으므로 인간에서의 날짜를 제시할 수 없다. 기록 기반 아바타가 정교해져도 의식 이전의 증거는 늘지 않는다. 셋째, 기준 계획액은 현재형 다기관 연구 1억 7,474만 달러, 전뇌 연구 관문 23억 9,347만 달러이며, 둘 다 공개한 입력에 따라 달라지는 조건부 값이다.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  Card NS 등. \emph{An Accurate and Rapidly Calibrating Speech
-  Neuroprosthesis}. NEJM (2024).
-  \href{https://doi.org/10.1056/NEJMoa2314132}{10.1056/NEJMoa2314132}.
-  사람 연구.
-\item
-  Card NS 등. \emph{Long-term independent use of an intracortical
-  brain--computer interface for speech and cursor control}. Nature
-  Medicine (2026).
-  \href{https://doi.org/10.1038/s41591-026-04414-6}{10.1038/s41591-026-04414-6}.
-  사람 후속 연구.
-\item
-  Wairagkar M 등. \emph{An instantaneous voice-synthesis
-  neuroprosthesis}. Nature (2025).
-  \href{https://doi.org/10.1038/s41586-025-09127-3}{10.1038/s41586-025-09127-3}.
-  사람 연구.
-\item
-  Lorach H 등. \emph{Walking naturally after spinal cord injury using a
-  brain--spine interface}. Nature (2023).
-  \href{https://doi.org/10.1038/s41586-023-06094-5}{10.1038/s41586-023-06094-5}.
-  사람 연구.
-\item
-  Mitchell P 등. \emph{The Stentrode With Thought-Controlled Digital
-  Switch (SWITCH) Study}. JAMA Neurology (2023).
-  \href{https://doi.org/10.1001/jamaneurol.2022.4847}{10.1001/jamaneurol.2022.4847}.
-  사람 연구.
-\item
-  ClinicalTrials.gov.
-  \href{https://clinicaltrials.gov/study/NCT05035823}{COMMAND,
-  NCT05035823}. 등록자료.
-\item
-  Neuralink.
-  \href{https://neuralink.com/updates/prime-study-progress-update/}{PRIME
-  Study Progress Update}. 기업 보고.
-\item
-  ClinicalTrials.gov.
-  \href{https://clinicaltrials.gov/study/NCT06429735}{PRIME,
-  NCT06429735}. 등록자료.
-\item
-  ClinicalTrials.gov.
-  \href{https://clinicaltrials.gov/study/NCT07990801}{LINK Pivotal,
-  NCT07990801}. 등록자료.
-\item
-  Neuralink.
-  \href{https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/}{LINK
-  pivotal study launch announcement} (2026-11-25). 기업 보고.
-\item
-  Neuralink.
-  \href{https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study/}{LINK
-  first surgery announcement} (2026-12-23). 기업 보고.
-\item
-  Neuralink.
-  \href{https://neuralink.com/trials/speech-restoration/}{Speech
-  Restoration Trial}. 기업 연구 안내.
-\item
-  DARPA.
-  \href{https://www.darpa.mil/research/programs/next-generation-nonsurgical-neurotechnology}{Next-Generation
-  Nonsurgical Neurotechnology}. 과제 목표.
-\item
-  DARPA.
-  \href{https://www.darpa.mil/research/programs/neural-engineering-system-design}{Neural
-  Engineering System Design}. 과제 목표.
-\item
-  FDA.
-  \href{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/implanted-brain-computer-interface-bci-devices-patients-paralysis-or-amputation-non-clinical-testing}{Implanted
-  Brain-Computer Interface Devices for Patients with Paralysis or
-  Amputation: Non-clinical Testing and Clinical Considerations}. 규제
-  지침.
-\item
-  Neuralink
-  Corp.~\href{https://patents.google.com/patent/WO2020056179A1/en}{WO2020056179A1,
-  Computer vision techniques}. 공개 특허문헌.
-\item
-  Neuralink
-  Corp.~\href{https://patents.google.com/patent/US20230148968A1/en}{US20230148968A1,
-  Polymer enclosure with wire passthrough for implantable device}. 공개
-  특허문헌.
-\item
-  Dorkenwald S 등. \emph{Neuronal wiring diagram of an adult brain}.
-  Nature (2024).
-  \href{https://doi.org/10.1038/s41586-024-07558-y}{10.1038/s41586-024-07558-y}.
-\item
-  Shiu PK 등. \emph{A Drosophila computational brain model reveals
-  sensorimotor processing}. Nature (2024).
-  \href{https://doi.org/10.1038/s41586-024-07763-9}{10.1038/s41586-024-07763-9}.
-\item
-  MICrONS Consortium. \emph{Functional connectomics spanning multiple
-  areas of mouse visual cortex}. Nature (2025).
-  \href{https://doi.org/10.1038/s41586-025-08790-w}{10.1038/s41586-025-08790-w};
-  \href{https://tutorial.microns-explorer.org/}{데이터 튜토리얼}.
-\item
-  Shapson-Coe A 등. \emph{A petavoxel fragment of human cerebral cortex
-  reconstructed at nanoscale resolution}. Science (2024).
-  \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11718559/}{논문};
-  \href{https://www.nih.gov/news-events/nih-research-matters/study-reveals-unseen-details-human-brain-structure}{NIH
-  자료 설명}.
-\item
-  Azevedo FAC 등. \emph{Equal numbers of neuronal and nonneuronal cells
-  make the human brain an isometrically scaled-up primate brain}.
-  Journal of Comparative Neurology (2009).
-  \href{https://pubmed.ncbi.nlm.nih.gov/19226510/}{PMID 19226510}.
-\item
-  Vrselja Z 등. \emph{Restoration of brain circulation and cellular
-  functions hours post-mortem}. Nature (2019).
-  \href{https://doi.org/10.1038/s41586-019-1099-1}{10.1038/s41586-019-1099-1}.
-\item
-  Hollanek T, Nowaczyk-Basińska K. \emph{Griefbots, Deadbots, Postmortem
-  Avatars}. Philosophy \& Technology (2024).
-  \href{https://doi.org/10.1007/s13347-024-00744-w}{10.1007/s13347-024-00744-w}.
-\item
-  Sandberg A, Bostrom N.
-  \href{https://www.fhi.ox.ac.uk/brain-emulation-roadmap-report.pdf}{\emph{Whole
-  Brain Emulation: A Roadmap}}. Oxford technical report (2008). 개념
-  로드맵.
-\item
-  NIH.
-  \href{https://www.braininitiative.nih.gov/funding/understanding-brain-initiative-budget}{Understanding
-  the BRAIN Initiative Budget}. 공공 예산.
-\item
-  European Commission.
-  \href{https://digital-strategy.ec.europa.eu/en/news/final-human-brain-project-summit-achievements-and-future-digital-brain-research}{Final
-  Human Brain Project Summit: Achievements and future of digital brain
-  research}. 공공 사업 규모.
-\item
-  Neuralink.
-  \href{https://neuralink.com/updates/neuralink-raises-650m-series-e/}{Series
-  E financing announcement} (2025-06-02). 기업 조달 공시.
-\item
-  NIH.
-  \href{https://www.grants.nih.gov/grants/guide/notice-files/NOT-OD-26-044.html}{FY2026
-  NRSA stipends, tuition and budgetary levels, NOT-OD-26-044}. 지원 항목
-  참고.
-\item
-  U.S. Bureau of Labor Statistics.
-  \href{https://www.bls.gov/OOH/architecture-and-engineering/biomedical-engineers.htm}{Bioengineers
-  and Biomedical Engineers, Occupational Outlook Handbook}. 인력 직종
-  참고.
-\item
-  상하이시 약품감독관리국.
-  \href{https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html}{침습형
-  뇌--컴퓨터 인터페이스 의료기기 등록 승인 공지} (2026-03-13). 공식
-  재게시.
-\item
-  중국 국가의료보장국.
-  \href{https://www.nhsa.gov.cn/art/2026/3/22/art_14_19989.html}{침습형
-  BCI 제품 의료소모품 코드 부여} (2026-03-22). 공식 제도 자료.
-\item
-  \emph{The neuronal circuit architecture of mouse brains}. Nature
-  (2026).
-  \href{https://doi.org/10.1038/s41586-026-11381-y}{10.1038/s41586-026-11381-y};
-  \href{https://alleninstitute.org/news/the-largest-most-detailed-3d-wiring-diagram-of-the-mouse-brain-to-date-reconstructs-around-25-000-neurons}{Allen
-  Institute 해설}.
-\item
-  NIH Office of Budget.
-  \href{https://officeofbudget.od.nih.gov/pdfs/FY27/FY\%202026\%20NIH\%20Operating\%20Plan.pdf}{FY2026
-  NIH Operating Plan, 각주 22}. 예산 집행계획, 실지출 집계 아님.
-\end{enumerate}
+이 글의 의의는 네 문제를 검증 기준으로 구분하고, 시간과 비용을 입력이 공개된 계산으로 제시해 새 자료가 나올 때마다 고칠 수 있게 한 데 있다. 연구비는 마음의 완성을 약속하는 데보다, 어느 측정이 어떤 행동을 예측하는지 확인하는 관문별 계약으로 집행하는 편이 타당하다.
 
-\textbf{공개 상태:} 비공개 초고. 외부 공개·등록·투고를 하지 않았다. 검증
-자료는 가정표·산술 코드·출력이며 실제 환자 자료를 포함하지 않는다.
+한계도 분명하다. 선별적 검토이므로 빠뜨린 연구가 있을 수 있다. 임상 근거의 대부분은 한 명 또는 몇 명의 자료이고, 기업 발표와 등록자료는 결과가 아니라 계획과 이정표다. 지연 \(d\), 인원, 단가, 장비비는 측정값이 아니라 가정이며, 재현 코드는 산술을 확인할 뿐 임상 효능이나 미래의 실현 여부를 확인하지 않는다. 이 원고는 동료심사를 거치지 않았다.
+
+후속 과제는 네 가지다. (1) LINK의 일정과 공개 결과를 확인해 시간 시나리오를 고친다. (2) 서로 다른 기관과 참가자의 장기 말 복원 결과를 같은 지표로 비교한다. (3) 포유류 모형이 공개되지 않은 과제와 교란을 예측하는지 추적한다. (4) 자료 교정의 단가와 실제 투입 인력을 모아 모형의 가정을 측정값으로 바꾼다. 새 증거는 전망을 앞당길 수도, 늦추거나 지울 수도 있다.
+
+\hypertarget{uxc790uxb8ccuxc640-uxcf54uxb4dc-ai-uxd65cuxc6a9-uxace0uxc9c0}{%
+\section*{자료와 코드, AI 활용 고지}\label{uxc790uxb8ccuxc640-uxcf54uxb4dc-ai-uxd65cuxc6a9-uxace0uxc9c0}}
+\addcontentsline{toc}{section}{자료와 코드, AI 활용 고지}
+
+\textbf{자료와 코드.} 계산에 쓴 입력(\texttt{scenarios.csv}), 검산 코드(\texttt{verify.py}), 출력(\texttt{verification.txt}), 검증 기록(\texttt{VERIFICATION\_ko.md})은 공개 저장소(\url{https://github.com/ohhyeongeun/bci-futures-research})에 있다. 환자의 개인 자료는 포함하지 않았다.
+
+\textbf{AI 활용.} 이 원고를 준비하는 과정에서 ChatGPT(OpenAI), Gemini(Google), Antigravity(Google), Muse, Claude(Anthropic)를 사용했다. 이 가운데 v0.2와 v0.3의 문헌 대조, 문장과 양식의 정리, 영어·중국어 번역에는 Claude를 사용했다. 연구문제, 가정의 선택, 최종 내용의 책임은 저자에게 있다.
+
+\textbf{이해관계와 연구비.} 저자는 청주대학교 지적학과에 재학 중이다. 이 연구와 관련해 밝힐 이해관계가 없으며, 연구비를 지원받지 않았다.
+
+\textbf{판본.} 공개 연구 초고 v0.3 (2026년 12월 26일). 동료심사를 거치지 않았고 학술지에 투고하지 않았다. 영어판과 중국어판은 이 한국어판의 번역이며, 내용이 다르면 한국어판을 따른다.
+
+\hypertarget{uxcc38uxace0uxbb38uxd5cc}{%
+\section*{참고문헌}\label{uxcc38uxace0uxbb38uxd5cc}}
+\addcontentsline{toc}{section}{참고문헌}
+
+국가의료보장국(国家医疗保障局), 「医保``码''力全开！全球首个脑机接口创新产品获得医保编码」, 『国家医疗保障局』, 2026-03-22, \url{https://www.nhsa.gov.cn/art/2026/3/22/art_14_19989.html}, 검색일자 2026.12.26.
+
+상하이시 약품감독관리국(上海市药品监督管理局), 「首款侵入式脑机接口医疗器械获批上市」, 『上海市药品监督管理局』, 2026-03-13, \url{https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html}, 검색일자 2026.12.26.
+
+상하이시 의료보장국·위생건강위원회(上海市医疗保障局·上海市卫生健康委员会), 「关于新增本市部分医保医用耗材目录的通知 (沪医保价采发〔2026〕5号)」, 『上海市医疗保障局』, 2026-03-24, \url{https://ybj.sh.gov.cn/cmsres/e8/e8c3335f5e664182b78ea4c03ae486e3/d1250198d2bf3326dfff0e594f48441e.pdf}, 검색일자 2026.12.26.
+
+신화망(新华网), 「首款侵入式脑机接口医疗器械获批上市」, 『新华网』, 2026-03-16, \url{https://www.news.cn/health/20260316/51633f2682b04b168c54e976eb4330be/c.html}, 검색일자 2026.12.26.
+
+Allen Institute, 「The largest, most detailed 3D wiring diagram of the mouse brain to date reconstructs around 25,000 neurons」, 『Allen Institute』, 2026-12-16, \url{https://alleninstitute.org/news/the-largest-most-detailed-3d-wiring-diagram-of-the-mouse-brain-to-date-reconstructs-around-25-000-neurons}, 검색일자 2026.12.26.
+
+Azevedo, F. A. C., et al., 「Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain」, 『Journal of Comparative Neurology』 513(5), 2009, 532--541. \href{https://pubmed.ncbi.nlm.nih.gov/19226510/}{PMID 19226510}.
+
+Card, N. S., et al., 「An Accurate and Rapidly Calibrating Speech Neuroprosthesis」, 『New England Journal of Medicine』 391(7), 2024, 609--618. DOI: \href{https://doi.org/10.1056/NEJMoa2314132}{10.1056/NEJMoa2314132}.
+
+Card, N. S., et al., 「Long-term independent use of an intracortical brain--computer interface for speech and cursor control」, 『Nature Medicine』 32(7), 2026, 2504--2510. DOI: \href{https://doi.org/10.1038/s41591-026-04414-6}{10.1038/s41591-026-04414-6}.
+
+ClinicalTrials.gov (2026a), 「COMMAND Early Feasibility Study, NCT05035823」, 『ClinicalTrials.gov』, \url{https://clinicaltrials.gov/study/NCT05035823}, 검색일자 2026.12.26.
+
+ClinicalTrials.gov (2026b), 「LINK Pivotal Study, NCT07990801」, 『ClinicalTrials.gov』, \url{https://clinicaltrials.gov/study/NCT07990801}, 검색일자 2026.12.26.
+
+ClinicalTrials.gov (2026c), 「PRIME, NCT06429735」, 『ClinicalTrials.gov』, \url{https://clinicaltrials.gov/study/NCT06429735}, 검색일자 2026.12.26.
+
+ClinicalTrials.gov (2026d), 「VOICE, NCT07224256」, 『ClinicalTrials.gov』, \url{https://clinicaltrials.gov/study/NCT07224256}, 검색일자 2026.12.26.
+
+DARPA (연도미상a), 「N3: Next-Generation Nonsurgical Neurotechnology」, 『DARPA』, \url{https://www.darpa.mil/research/programs/next-generation-nonsurgical-neurotechnology}, 검색일자 2026.12.26.
+
+DARPA (연도미상b), 「NESD: Neural Engineering System Design」, 『DARPA』, \url{https://www.darpa.mil/research/programs/neural-engineering-system-design}, 검색일자 2026.12.26.
+
+Dorkenwald, S., et al., 「Neuronal wiring diagram of an adult brain」, 『Nature』 634, 2024, 124--138. DOI: \href{https://doi.org/10.1038/s41586-024-07558-y}{10.1038/s41586-024-07558-y}.
+
+European Commission, 「Final Human Brain Project Summit: Achievements and future of digital brain research」, 『Shaping Europe's digital future』, 2023, \url{https://digital-strategy.ec.europa.eu/en/news/final-human-brain-project-summit-achievements-and-future-digital-brain-research}, 검색일자 2026.12.26.
+
+FDA, 「Implanted Brain-Computer Interface (BCI) Devices for Patients with Paralysis or Amputation: Non-clinical Testing and Clinical Considerations」, 『U.S. Food and Drug Administration』, 2021-05-20, \url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/implanted-brain-computer-interface-bci-devices-patients-paralysis-or-amputation-non-clinical-testing}, 검색일자 2026.12.26.
+
+Hollanek, T., and Nowaczyk-Basińska, K., 「Griefbots, Deadbots, Postmortem Avatars: on Responsible Applications of Generative AI in the Digital Afterlife Industry」, 『Philosophy \& Technology』 37, 2024, 63. DOI: \href{https://doi.org/10.1007/s13347-024-00744-w}{10.1007/s13347-024-00744-w}.
+
+Liu, D., et al., 「Reclaiming Hand Functions after Complete Spinal Cord Injury with Epidural Brain-Computer Interface (preprint)」, 『medRxiv』, 2024, \url{https://doi.org/10.1101/2024.09.05.24313041}, 검색일자 2026.12.26.
+
+Lorach, H., et al., 「Walking naturally after spinal cord injury using a brain--spine interface」, 『Nature』 618, 2023, 126--133. DOI: \href{https://doi.org/10.1038/s41586-023-06094-5}{10.1038/s41586-023-06094-5}.
+
+Metzger, S. L., et al., 「A high-performance neuroprosthesis for speech decoding and avatar control」, 『Nature』 620, 2023, 1037--1046. DOI: \href{https://doi.org/10.1038/s41586-023-06443-4}{10.1038/s41586-023-06443-4}.
+
+MICrONS Consortium, 「Functional connectomics spanning multiple areas of mouse visual cortex」, 『Nature』 640, 2025, 435--447. DOI: \href{https://doi.org/10.1038/s41586-025-08790-w}{10.1038/s41586-025-08790-w}.
+
+Mitchell, P., et al., 「Assessment of Safety of a Fully Implanted Endovascular Brain-Computer Interface for Severe Paralysis in 4 Patients: The Stentrode With Thought-Controlled Digital Switch (SWITCH) Study」, 『JAMA Neurology』 80(3), 2023, 270--278. DOI: \href{https://doi.org/10.1001/jamaneurol.2022.4847}{10.1001/jamaneurol.2022.4847}.
+
+Mitra, P. P., et al., 「The neuronal circuit architecture of mouse brains」, 『Nature』 660, 2026, 785--799. DOI: \href{https://doi.org/10.1038/s41586-026-11381-y}{10.1038/s41586-026-11381-y}.
+
+Neuralink (2024), 「PRIME Study Progress Update」, 『Neuralink』, 2024, \url{https://neuralink.com/updates/prime-study-progress-update/}, 검색일자 2026.12.26.
+
+Neuralink (2025), 「Neuralink raises \$650 million Series E」, 『Neuralink』, 2025-06-02, \url{https://neuralink.com/updates/neuralink-raises-650m-series-e/}, 검색일자 2026.12.26.
+
+Neuralink (2026a), 「Neuralink Receives FDA Approval to Launch LINK Pivotal Study」, 『Neuralink』, 2026-11-25, \url{https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/}, 검색일자 2026.12.26.
+
+Neuralink (2026b), 「Neuralink Completes First Surgery of LINK Pivotal Study」, 『Neuralink』, 2026-12-23, \url{https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study/}, 검색일자 2026.12.26.
+
+Neuralink Corp.~(2020), 「Computer vision techniques, WO2020056179A1」, 『Google Patents』, 2020-03-19, \url{https://patents.google.com/patent/WO2020056179A1/en}, 검색일자 2026.12.26.
+
+Neuralink Corp.~(2023), 「Polymer enclosure with wire passthrough for implantable device, US20230148968A1」, 『Google Patents』, 2023-05-18, \url{https://patents.google.com/patent/US20230148968A1/en}, 검색일자 2026.12.26.
+
+NIH (2026a), 「Ruth L. Kirschstein National Research Service Award (NRSA) Stipends, Tuition/Fees and Other Budgetary Levels Effective for Fiscal Year 2026, NOT-OD-26-044」, 『NIH Grants \& Funding』, 2026-03-18, \url{https://grants.nih.gov/grants/guide/notice-files/not-od-26-044.html}, 검색일자 2026.12.26.
+
+NIH (2026b), 「FY 2026 NIH Operating Plan, footnote 22」, 『NIH Office of Budget』, 2026, \url{https://officeofbudget.od.nih.gov/pdfs/FY27/FY\%202026\%20NIH\%20Operating\%20Plan.pdf}, 검색일자 2026.12.26.
+
+NIH BRAIN Initiative, 「Understanding the BRAIN Initiative Budget」, 『NIH BRAIN Initiative』, 2026, \url{https://braininitiative.nih.gov/funding/understanding-brain-initiative-budget}, 검색일자 2026.12.26.
+
+Sandberg, A., and Bostrom, N., 「Whole Brain Emulation: A Roadmap (Technical Report \#2008-3)」, 『Future of Humanity Institute, University of Oxford』, 2008, Oxford University Research Archive, \url{https://ora.ox.ac.uk/objects/uuid:a6880196-34c7-47a0-80f1-74d32ab98788}, 검색일자 2026.12.26.
+
+Shapson-Coe, A., et al., 「A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution」, 『Science』 384(6696), 2024, eadk4858. DOI: \href{https://doi.org/10.1126/science.adk4858}{10.1126/science.adk4858}.
+
+Shiu, P. K., et al., 「A Drosophila computational brain model reveals sensorimotor processing」, 『Nature』 634, 2024, 210--219. DOI: \href{https://doi.org/10.1038/s41586-024-07763-9}{10.1038/s41586-024-07763-9}.
+
+U.S. Bureau of Labor Statistics, 「Bioengineers and Biomedical Engineers」, 『Occupational Outlook Handbook』, 2026, \url{https://www.bls.gov/ooh/architecture-and-engineering/biomedical-engineers.htm}, 검색일자 2026.12.26.
+
+Vrselja, Z., et al., 「Restoration of brain circulation and cellular functions hours post-mortem」, 『Nature』 568, 2019, 336--343. DOI: \href{https://doi.org/10.1038/s41586-019-1099-1}{10.1038/s41586-019-1099-1}.
+
+Wairagkar, M., et al., 「An instantaneous voice-synthesis neuroprosthesis」, 『Nature』 644, 2025, 145--152. DOI: \href{https://doi.org/10.1038/s41586-025-09127-3}{10.1038/s41586-025-09127-3}.
+
+Willett, F. R., et al., 「A high-performance speech neuroprosthesis」, 『Nature』 620, 2023, 1031--1036. DOI: \href{https://doi.org/10.1038/s41586-023-06377-x}{10.1038/s41586-023-06377-x}.
+
+Zanichelli, N., Schons, M., Freeman, I., Shiu, P., and Arkhipov, A., 「State of Brain Emulation Report 2025 (v3; summary: State of Brain Emulation 2025 at a glance)」, 『arXiv』, 2025-11-05, \url{https://arxiv.org/abs/2510.15745v3}, 검색일자 2026.12.26.
 
 \end{document}
