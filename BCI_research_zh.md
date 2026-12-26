@@ -5,7 +5,7 @@ author: |
   吴贤根（Hyeon-Geun Oh）\
   清州大学地籍学科，韩国清州\
   ORCID: 0009-0007-6327-2520
-date: "2026年12月26日 · 非公开研究草稿v0.2 · 中文译本"
+date: "2026年12月26日 · 公开工作论文v0.3 · 中文译本"
 documentclass: article
 papersize: a4
 geometry: margin=23mm
@@ -115,7 +115,7 @@ LINK的设计有两点值得注意。其一，没有对照组，而是与每位�
 
 **DARPA。** 非手术神经技术项目N³提出的目标，是在50毫秒内对16 mm³神经组织中的16个独立通道进行读写（DARPA, n.d.-a）。NESD的目标是读取100万个神经元、写入10万个神经元，并与1千个神经元同时双向交互（DARPA, n.d.-b）。这些是设计目标，不是在人体中经独立验证的成绩；项目结束也不意味着目标已经达成。因此，本文未将其作为时间计算的实测值。
 
-**中国。** 2026年3月，中国国家药品监督管理局批准了博睿康（Neuracle）的“植入式脑机接口手部运动功能代偿系统”注册申请（上海市药品监督管理局，2026；新华网，2026）。该设备帮助颈段脊髓损伤所致四肢瘫患者借助气动手套抓握物体。电极位于硬脑膜外；此前公开的一例患者的预印本报告了使用8个硬膜外电极的居家使用（Liu等，2024）。国家医疗保障局为该产品赋予了医保医用耗材编码（国家医疗保障局，2026），但这并不意味着全国统一的报销比例，也不意味着对言语或设备控制的通用许可。作为批准依据的多中心试验，本文未找到同行评审论文。该案例是已经发生的另一条路径，因此第7节的2029–2034年不是对“全球首次上市”的预测。
+**中国。** 2026年3月，中国国家药品监督管理局批准了博睿康（Neuracle）的“植入式脑机接口手部运动功能代偿系统”注册申请（上海市药品监督管理局，2026；新华网，2026）。该设备帮助颈段脊髓损伤所致四肢瘫患者借助气动手套抓握物体。电极位于硬脑膜外；此前公开的一例患者的预印本报告了使用8个硬膜外电极的居家使用（Liu等，2024）。国家医疗保障局为该产品赋予了医保医用耗材编码（国家医疗保障局，2026），但在上海市自3月24日起执行的医保医用耗材目录中，两个相关条目的支付办法均为“不支付”（上海市医疗保障局、上海市卫生健康委员会，2026）。因此，赋码并不意味着全国统一的报销比例，也不意味着对言语或设备控制的通用许可。作为批准依据的多中心试验，本文未找到同行评审论文。该案例是已经发生的另一条路径，因此第7节的2029–2034年不是对“全球首次上市”的预测。
 
 ## 监管与可及性
 
@@ -284,19 +284,21 @@ $$
 
 # 数据、代码与人工智能使用声明 {-}
 
-**数据与代码。** 计算输入（`scenarios.csv`）、检验代码（`verify.py`）、程序的运行输出（`verification.txt`）以及验证记录（`VERIFICATION_ko.md`）均保存于作者的非公开仓库，不含患者个人资料。
+**数据与代码。** 计算输入（`scenarios.csv`）、检验代码（`verify.py`）、程序的运行输出（`verification.txt`）以及验证记录（`VERIFICATION_ko.md`）均见公开仓库（<https://github.com/ohhyeongeun/bci-futures-research>），不含患者个人资料。
 
-**人工智能的使用。** v0.2的文献核对、文字与格式整理以及英文、中文翻译使用了Claude（Anthropic）。撰写v0.1所用工具由作者确认后注明。研究问题、假设的选择与最终内容由作者负责。
+**人工智能的使用。** 本文准备过程中使用了ChatGPT（OpenAI）、Gemini（Google）、Antigravity（Google）、Muse与Claude（Anthropic）。其中，v0.2与v0.3的文献核对、文字与格式整理以及英文、中文翻译使用了Claude。研究问题、假设的选择与最终内容由作者负责。
 
-**利益冲突与经费。** 由作者确认后注明。
+**利益冲突与经费。** 作者为清州大学地籍学科在读学生。作者声明不存在利益冲突，本研究未获得任何经费资助。
 
-**版本。** 非公开研究草稿v0.2（2026年12月26日），未对外公开、登记或投稿。本文为中文译本，内容如有出入，以韩文版为准。
+**版本。** 公开工作论文v0.3（2026年12月26日），未经同行评审，亦未向期刊投稿。本文为中文译本，内容如有出入，以韩文版为准。
 
 # 参考文献 {-}
 
-国家医疗保障局, “侵入式脑机接口产品医保医用耗材编码赋码（公告）”, 《国家医疗保障局》, 2026-03-22, <https://www.nhsa.gov.cn/art/2026/3/22/art_14_19989.html>, 检索日期2026年12月26日。
+国家医疗保障局, “医保‘码’力全开！全球首个脑机接口创新产品获得医保编码”, 《国家医疗保障局》, 2026-03-22, <https://www.nhsa.gov.cn/art/2026/3/22/art_14_19989.html>, 检索日期2026年12月26日。
 
-上海市药品监督管理局, “侵入式脑机接口医疗器械获批注册（公告）”, 《上海市药品监督管理局》, 2026-03-13, <https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html>, 检索日期2026年12月26日。
+上海市医疗保障局、上海市卫生健康委员会, “关于新增本市部分医保医用耗材目录的通知（沪医保价采发〔2026〕5号）”, 《上海市医疗保障局》, 2026-03-24, <https://ybj.sh.gov.cn/cmsres/e8/e8c3335f5e664182b78ea4c03ae486e3/d1250198d2bf3326dfff0e594f48441e.pdf>, 检索日期2026年12月26日。
+
+上海市药品监督管理局, “首款侵入式脑机接口医疗器械获批上市”, 《上海市药品监督管理局》, 2026-03-13, <https://yjj.sh.gov.cn/zjyw/20260313/04985a5fbe284e9c806ff5f370cb00b2.html>, 检索日期2026年12月26日。
 
 新华网, “首款侵入式脑机接口医疗器械获批上市”, 《新华网》, 2026-03-16, <https://www.news.cn/health/20260316/51633f2682b04b168c54e976eb4330be/c.html>, 检索日期2026年12月26日。
 
@@ -358,7 +360,7 @@ NIH (2026b), “FY 2026 NIH Operating Plan, footnote 22”, *NIH Office of Budge
 
 NIH BRAIN Initiative, “Understanding the BRAIN Initiative Budget”, *NIH BRAIN Initiative*, 2026, <https://braininitiative.nih.gov/funding/understanding-brain-initiative-budget>, 检索日期2026年12月26日。
 
-Sandberg, A., and Bostrom, N., “Whole Brain Emulation: A Roadmap (Technical Report)”, *Future of Humanity Institute, University of Oxford*, 2008, <https://www.fhi.ox.ac.uk/brain-emulation-roadmap-report.pdf>, 检索日期2026年12月26日。
+Sandberg, A., and Bostrom, N., “Whole Brain Emulation: A Roadmap (Technical Report #2008-3)”, *Future of Humanity Institute, University of Oxford*, 2008, Oxford University Research Archive, <https://ora.ox.ac.uk/objects/uuid:a6880196-34c7-47a0-80f1-74d32ab98788>, 检索日期2026年12月26日。
 
 Shapson-Coe, A., et al., “A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution”, *Science* 384(6696), 2024, eadk4858. DOI: [10.1126/science.adk4858](https://doi.org/10.1126/science.adk4858).
 
