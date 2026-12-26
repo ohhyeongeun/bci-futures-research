@@ -3,7 +3,8 @@ title: "After the Brain–Computer Interface"
 subtitle: "Validation gates and resource requirements for clinical BCIs, whole brain emulation and posthumous digital reconstruction"
 author: |
   Hyeon-Geun Oh\
-  Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea\
+  Department of Land Management, College of Humanities and Social Sciences,\
+  Cheongju University, Cheongju, Republic of Korea\
   ORCID: 0009-0007-6327-2520
 date: "26 December 2026 · Public working paper v0.3 · English translation"
 documentclass: article
@@ -287,7 +288,7 @@ Four tasks remain: (1) to check the LINK schedule and published results and revi
 
 **Use of AI.** ChatGPT (OpenAI), Gemini (Google), Antigravity (Google), Muse and Claude (Anthropic) were used in preparing this manuscript. Of these, Claude was used for checking the literature, editing the text and format of v0.2 and v0.3, and preparing the English and Chinese translations. The research questions, the choice of assumptions and the final content are the author's responsibility.
 
-**Competing interests and funding.** The author is a student in the Department of Cadastral Science, Cheongju University. The author declares no competing interests and received no funding for this work.
+**Competing interests and funding.** The author is a student in the Department of Land Management, College of Humanities and Social Sciences, Cheongju University. The author declares no competing interests and received no funding for this work.
 
 **Edition.** Public working paper v0.3 (26 December 2026). It has not been peer reviewed or submitted to a journal. This is the English translation; if it differs from the Korean edition, the Korean edition prevails.
 
