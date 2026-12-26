@@ -1,0 +1,7 @@
+scenario,low/base/high_2026_USD_M,faculty/grad/firm_units,weighted_hours
+historical_style,22.80/33.62/55.03,(10, 14, 1),145728
+current_multisite,118.47/174.74/286.21,(20, 32, 3),720280
+future_clinical_scale,319.94/477.69/794.12,(30, 54, 5),1717584
+emulation_research_gates,1553.32/2393.47/4128.15,(113, 240, 13),6821760
+graph PB [Decimal('1.376000'), Decimal('13.760000')] zero events / n=20 95% upper bound 13.91%
+All arithmetic consistency checks passed.

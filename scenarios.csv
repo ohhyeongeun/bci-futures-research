@@ -1,0 +1,5 @@
+scenario,years,pi_fte,grad_fte,eng_fte,ops_fte,equipment_m_per_year,data_m_per_year,qa_m_per_year,participants,external_m_per_participant
+historical_style,3,4,10,12,8,1.8,0.8,0.4,15,0.05
+current_multisite,5,8,24,45,25,5,2,2,60,0.10
+future_clinical_scale,6,12,40,90,65,12,5,6,220,0.10
+emulation_research_gates,8,45,180,260,100,80,45,8,0,0
